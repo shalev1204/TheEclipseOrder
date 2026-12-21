@@ -1,4 +1,4 @@
-# TheEclipseOrder.TTT — The Eclipse Order and the Three Towers
+# TheEclipseOrder — The Eclipse Order and the Three Towers
 
 A fantasy adventure and role-playing game, adapted from *Silvia's 23*, the web treasure hunt made as a birthday gift
 in 2026. Silvia's original game stays frozen in its own private repository; this project is its second life.

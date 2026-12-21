@@ -1,4 +1,4 @@
-# Configuración de Windows para TheEclipseOrder.TTT
+# Configuración de Windows para TheEclipseOrder
 
 Decisión del 21-12-2026: el juego nuevo se hará en **Godot 4** (3D, GDScript), con Blender para los modelos. Nada de esto está
 instalado ni revisado todavía: es la lista de lo que hay que hacer en la primera sesión en el PC.
@@ -12,7 +12,7 @@ Hasta que el PC esté configurado y listo, no se hace diseño ni planes.
 Git, GitHub CLI (`gh auth login`), Node LTS, Python 3, `uv`, Godot 4 (estable), Blender (estable), Claude Code y Antigravity.
 
 ## 2. Código
-- Clonar `shalev1204/TheEclipseOrder.TTT`.
+- Clonar `shalev1204/TheEclipseOrder`.
 - Copiar aparte la carpeta `scratch/` del Mac (unos 3,9 GB: ilustraciones, grabados, capturas); no viaja con git.
 - Reescribir `CLAUDE.md`, `AGENTS.md` y `GEMINI.md`: todavía hablan del regalo de Silvia.
 
@@ -53,7 +53,7 @@ Tarjeta NVIDIA de 8 GB de VRAM, probablemente una RTX 4060 Ti (Administrador de 
   leer los términos de Colab y revisar el conector antes de instalarlo (`sogna-core:incorporar`).
 
 ## 9. Pendiente de la sesión conjunta (en este orden)
-1. Supabase de la Orden: crear el proyecto `TheEclipseOrder.TTT` (eu-west-1) e invitar a la cuenta personal como Owner.
+1. Supabase de la Orden: crear el proyecto `TheEclipseOrder` (eu-west-1) e invitar a la cuenta personal como Owner.
 2. Mover el proyecto de Silvia a esa organización (Settings, General, Transfer project) y comprobar que su web sigue guardando.
 3. Reconectar el conector de Supabase de Claude con la cuenta de la Orden; aplicar el esquema `supabase/migrations/20261020000000_eclipse_cloud_save.sql`,
    rellenar `web/hub/js/cloud-config.js` y el marcador `PROJECT_REF_PENDING` de `web/_headers`.
