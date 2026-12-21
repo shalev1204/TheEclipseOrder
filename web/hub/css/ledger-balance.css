@@ -1,0 +1,304 @@
+    /* =========================================================================
+       THE SURVEYOR'S BALANCE · Unified Live Brass Scale (js/ledger-balance.js)
+       Unlocks after Station 11 (Salt Playa): renames Coordinate Equations to
+       The Surveyor's Balance and shows a reactive Da Vinci sepia-ink brass beam
+       weighed by whatever equation is currently focused or edited.
+       ========================================================================= */
+    .sanctuary-title-stack {
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+      min-width: 0;
+      flex: 1 1 320px;
+    }
+
+    .sb-head-emblem {
+      flex: 0 0 34px;
+      width: 34px;
+      height: 34px;
+      filter: drop-shadow(0 0 8px rgba(223, 178, 86, 0.35));
+      animation: sb-sway 7s ease-in-out infinite;
+    }
+
+    .sb-lore {
+      margin: 0;
+      font-family: 'EB Garamond', Georgia, serif;
+      font-style: italic;
+      font-size: 1.02rem;
+      line-height: 1.45;
+      color: #f0e3c7;
+    }
+
+    .live-balance-stage {
+      --sb-ink: #3a2510;
+      --sb-paper: #f1e3c2;
+      --sb-gold: #ffe099;
+      --sb-brass: #d4a853;
+      --sb-text: #f6eee3;
+      --sb-dim: #cbd5e1;
+      --sb-good: #6ef0d2;
+      --sb-hint: #fcd59a;
+      --sb-warn: #fecaca;
+      width: 100%;
+      min-width: 0;
+      box-sizing: border-box;
+      animation: sb-rise 0.55s cubic-bezier(0.16, 1, 0.3, 1) both;
+    }
+
+    .live-balance-stage[hidden],
+    .live-balance-stage [hidden] {
+      display: none !important;
+    }
+
+    .live-balance-stage *,
+    .live-balance-stage *::before,
+    .live-balance-stage *::after {
+      box-sizing: border-box;
+    }
+
+    .sb-bench-live {
+      display: grid;
+      grid-template-columns: minmax(290px, 430px) minmax(0, 1fr);
+      gap: 18px;
+      align-items: stretch;
+      padding: 14px;
+      border-radius: 12px;
+      background: rgba(7, 12, 22, 0.85);
+      border: 1px solid rgba(212, 168, 83, 0.28);
+      min-width: 0;
+    }
+
+    .sb-stage {
+      position: relative;
+      min-width: 0;
+      padding: 10px 12px 12px;
+      border-radius: 10px;
+      border: 1px solid rgba(212, 168, 83, 0.55);
+      background:
+        radial-gradient(ellipse at 22% 18%, rgba(255, 250, 232, 0.78) 0%, rgba(255, 250, 232, 0) 55%),
+        radial-gradient(ellipse at 80% 90%, rgba(150, 105, 50, 0.22) 0%, rgba(150, 105, 50, 0) 60%),
+        linear-gradient(180deg, #f3e6c6 0%, #e9d5a8 100%);
+      box-shadow: inset 0 0 24px rgba(110, 72, 26, 0.32), 0 6px 20px rgba(0, 0, 0, 0.45);
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: 8px;
+    }
+
+    .sb-svg {
+      display: block;
+      width: 100%;
+      max-height: 220px;
+      height: auto;
+      overflow: visible;
+    }
+
+    /* Ink & brass styling of the Da Vinci drawing */
+    .sb-construct { fill: none; stroke: var(--sb-ink); stroke-width: 0.8; stroke-opacity: 0.32; stroke-dasharray: 4 5; }
+    .sb-ink { stroke: var(--sb-ink); stroke-width: 1.4; stroke-linejoin: round; stroke-linecap: round; }
+    .sb-ink-thin { fill: none; stroke: var(--sb-ink); stroke-width: 0.9; stroke-linecap: round; }
+    .sb-faint { stroke-opacity: 0.5; }
+    .sb-brass { fill: url(#sb-brass); }
+    .sb-hatch-fill { fill: url(#sb-hatch); stroke: none; }
+    .sb-volute { fill: none; stroke-width: 1.6; }
+    .sb-leaf { fill: #ead08e; }
+    .sb-brass-line { fill: none; stroke: #a57a34; stroke-width: 3; stroke-linecap: round; }
+    .sb-index { fill: none; stroke: #c99a48; stroke-width: 7; stroke-linecap: round; }
+    .sb-rivet { fill: #f8e3a6; stroke: var(--sb-ink); stroke-width: 0.9; }
+    .sb-chain { fill: none; stroke: var(--sb-ink); stroke-width: 1.7; stroke-dasharray: 3.2 2.2; stroke-linecap: round; }
+    .sb-pan-inside { fill: url(#sb-pan-in); stroke: var(--sb-ink); stroke-width: 1.2; }
+    .sb-bowl { fill: url(#sb-brass); stroke: var(--sb-ink); stroke-width: 1.4; stroke-linejoin: round; }
+    .sb-foot { fill: #9a6b2c; stroke: var(--sb-ink); stroke-width: 1; }
+    .sb-scroll { fill: #f6ead0; stroke: var(--sb-ink); stroke-width: 1.1; }
+    .sb-scroll-end { fill: #e3cf9f; stroke: var(--sb-ink); stroke-width: 1; }
+    .sb-seal { fill: #9b2d1f; }
+    .sb-weight { fill: url(#sb-brass); stroke: var(--sb-ink); stroke-width: 1.2; }
+    .sb-weight-letter { font-family: 'Cinzel', serif; font-size: 13px; font-weight: 700; fill: #2a1a08; }
+    .sb-rays { fill: none; stroke: #c58a1c; stroke-width: 1.6; stroke-linecap: round; opacity: 0; }
+
+    .sb-pan { transition: filter 0.3s ease, opacity 0.25s ease; }
+    .sb-pan .sb-piece-line { transition: opacity 0.25s ease; }
+    .sb-pan .sb-piece-letter { transition: opacity 0.25s ease; }
+    .sb-pan.is-missing .sb-piece-letter { opacity: 0.3; }
+    .sb-pan.is-weighed .sb-piece-letter { opacity: 1; }
+    .sb-stage.is-level .sb-rays { opacity: 0.85; animation: sb-rays 1.6s ease-out both; }
+    .sb-stage.is-level .sb-emblem { animation: sb-turn 0.9s cubic-bezier(0.22, 1, 0.36, 1); transform-box: fill-box; transform-origin: center; }
+
+    .sb-plaques {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 8px;
+    }
+
+    .sb-plaque {
+      padding: 6px 10px;
+      border-radius: 7px;
+      background: rgba(255, 250, 236, 0.72);
+      border: 1px solid rgba(58, 37, 16, 0.32);
+      color: var(--sb-ink);
+      text-align: center;
+      min-width: 0;
+    }
+
+    .sb-plaque-pan {
+      font-family: 'Cinzel', serif;
+      font-size: 0.62rem;
+      font-weight: 700;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      color: #6b451a;
+    }
+
+    .sb-plaque-val {
+      font-family: 'Space Mono', monospace;
+      font-size: 0.84rem;
+      font-weight: 700;
+      color: #241506;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+
+    /* ---- Live Readout Panel (right side of the balance) ---- */
+    .sb-readout {
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: 12px;
+      padding: 12px 14px;
+      border-radius: 10px;
+      background: rgba(12, 20, 35, 0.92);
+      border: 1px solid rgba(212, 168, 83, 0.28);
+      min-width: 0;
+    }
+
+    .sb-readout-top {
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+    }
+
+    .sb-readout-kicker {
+      font-family: 'Cinzel', serif;
+      font-size: 0.72rem;
+      font-weight: 700;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      color: var(--sb-good);
+    }
+
+    .sb-readout-title {
+      margin: 0;
+      font-family: 'Cinzel', serif;
+      font-size: 1.08rem;
+      font-weight: 700;
+      letter-spacing: 0.06em;
+      color: var(--sb-gold);
+    }
+
+    .sb-readout-formula {
+      display: inline-flex;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 8px;
+      padding: 8px 12px;
+      border-radius: 8px;
+      background: rgba(4, 8, 16, 0.85);
+      border: 1px solid rgba(212, 168, 83, 0.26);
+      font-family: 'Space Mono', monospace;
+      font-size: 1.05rem;
+      font-weight: 700;
+      color: #ffffff;
+      align-self: flex-start;
+    }
+
+    .sb-readout-verdict {
+      margin: 0;
+      padding: 8px 12px;
+      border-radius: 8px;
+      font-family: 'Space Mono', monospace;
+      font-size: 0.8rem;
+      font-weight: 700;
+      line-height: 1.45;
+      border: 1px solid rgba(148, 163, 184, 0.35);
+      background: rgba(8, 14, 24, 0.88);
+      color: var(--sb-dim);
+    }
+
+    .sb-readout-verdict.is-level {
+      border-color: rgba(79, 227, 193, 0.6);
+      background: rgba(14, 42, 46, 0.82);
+      color: var(--sb-good);
+    }
+
+    .sb-readout-verdict.is-tilted {
+      border-color: rgba(248, 113, 113, 0.62);
+      background: rgba(66, 18, 26, 0.84);
+      color: var(--sb-warn);
+    }
+
+    .sb-readout-verdict.is-waiting {
+      border-color: rgba(212, 168, 83, 0.42);
+      background: rgba(24, 20, 12, 0.68);
+      color: var(--sb-hint);
+    }
+
+    .sb-readout-foot {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 8px;
+      padding-top: 8px;
+      border-top: 1px solid rgba(212, 168, 83, 0.18);
+    }
+
+    .sb-readout-note {
+      margin: 0;
+      font-family: 'EB Garamond', Georgia, serif;
+      font-size: 0.98rem;
+      color: #cbd5e1;
+      line-height: 1.35;
+    }
+
+    /* ---- Keyframes ---- */
+    @keyframes sb-rise { from { opacity: 0; transform: translateY(10px); } to { opacity: 1; transform: none; } }
+    @keyframes sb-rays { 0% { opacity: 0; transform: scale(0.6); } 35% { opacity: 0.9; } 100% { opacity: 0; transform: scale(1.45); } }
+    @keyframes sb-turn { 0% { transform: rotate(0); } 70% { transform: rotate(380deg); } 100% { transform: rotate(360deg); } }
+    @keyframes sb-sway { 0%, 100% { transform: rotate(-6deg); } 50% { transform: rotate(6deg); } }
+
+    @media (max-width: 860px) {
+      .sb-bench-live {
+        grid-template-columns: minmax(0, 1fr);
+      }
+      .sb-svg {
+        max-height: 200px;
+      }
+    }
+
+    @media (max-width: 480px) {
+      .sb-bench-live {
+        padding: 10px;
+        gap: 12px;
+      }
+      .sb-stage {
+        padding: 8px;
+      }
+      .sb-plaques {
+        grid-template-columns: minmax(0, 1fr);
+      }
+      .sb-readout {
+        padding: 10px;
+      }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      .sb-head-emblem,
+      .live-balance-stage,
+      .live-balance-stage *,
+      .live-balance-stage *::before,
+      .live-balance-stage *::after {
+        animation: none !important;
+        transition: none !important;
+      }
+    }

@@ -1,0 +1,80 @@
+# macOS & OS metadata
+.DS_Store
+.DS_Store?
+._*
+.Spotlight-V100
+.Trashes
+Thumbs.db
+ehthumbs.db
+
+# Secrets, API keys, credentials, certificates & private keys
+.env
+.env.*
+*.env
+*.pem
+*.key
+*.pfx
+*.p12
+id_rsa*
+id_ed25519*
+*api_key*
+.gemini_api_key
+credentials.json
+client_secret*.json
+service-account*.json
+token.json
+secrets/
+vault/
+.secrets*
+.dev.vars
+.netrc
+.npmrc
+.pypirc
+*.keystore
+*.jks
+id_dsa*
+id_ecdsa*
+!.env.example
+
+# Python, virtualenvs & bytecode
+__pycache__/
+*.py[cod]
+*$py.class
+.venv/
+venv/
+env/
+ENV/
+
+# Node, Wrangler & Logs
+node_modules/
+.wrangler/
+*.log
+npm-debug.log*
+scripts/audit/smoke_report.json
+
+# Editors & swap files
+.vscode/
+.idea/
+*.swp
+*.swo
+*~
+
+# Intermediate audio & render caches (regenerated via scripts)
+web/**/*.wav
+web/**/*.pcm
+**/canvases/
+scratch/screenshots/
+scratch/**/shots/
+*.original.webp
+
+# Sheet verifier pictures (scripts/journal/verify_sheets.py)
+journal/verify/
+
+# Scratch & temporary root test scripts/artifacts
+/test_*.py
+/test_*.png
+/test_*.jpg
+/test_*.html
+
+# Ad-hoc print batches (regenerated on demand)
+journal/impresion/LOTE_IMPRESION_*.pdf

@@ -1,0 +1,421 @@
+    /* The frame of Tower I, the return (hub/js/tower-frame.js): a brass iris that opens over frosted glass. */
+    @property --ti-clear { syntax: '<percentage>'; inherits: false; initial-value: 0%; }
+
+    .chasm-modal-backdrop .chasm3d-window > .tower-iris,
+    #peaks-map-canvas-wrap > .tower-iris { position: absolute !important; inset: 0; z-index: 80 !important; pointer-events: none; overflow: hidden; border-radius: inherit; }
+
+    /* the glass, white with frost (the photograph assets/peaks/frost_glass.webp), clearing from the middle as if breathed on */
+    .ti-frost { position: absolute; inset: 0;
+      background:
+        radial-gradient(ellipse at 22% 18%, rgba(255, 255, 255, 0.5), transparent 42%),
+        radial-gradient(ellipse at 78% 80%, rgba(255, 255, 255, 0.4), transparent 46%),
+        linear-gradient(160deg, rgba(214, 228, 250, 0.58), rgba(150, 176, 222, 0.5) 55%, rgba(84, 110, 164, 0.55)),
+        url('../../assets/peaks/frost_glass.webp') center / cover no-repeat,
+        #6f8fc4;
+      -webkit-backdrop-filter: blur(7px); backdrop-filter: blur(7px);
+      -webkit-mask: radial-gradient(ellipse at 50% 54%, transparent var(--ti-clear), #000 calc(var(--ti-clear) + 22%));
+      mask: radial-gradient(ellipse at 50% 54%, transparent var(--ti-clear), #000 calc(var(--ti-clear) + 22%));
+      animation: ti-clear 1.7s 1.25s cubic-bezier(0.3, 0, 0.2, 1) forwards; }
+    .tower-iris.is-held .ti-frost { animation: none; }
+
+    /* the dark brass disc behind the leaves: it closes whatever they leave open, and its hole follows their inner edge (tower-frame.js, pose) */
+    .ti-blades { position: absolute; inset: 0;
+      background: repeating-conic-gradient(from calc(var(--ti-phi, 0deg) * 0.7) at 50% 50%, #241807 0deg, #5a431a 1.2deg, #8f6f2c 9deg, #6f5524 20deg, #47340f 28.8deg, #1c1305 30deg);
+      -webkit-mask: radial-gradient(circle at 50% 50%, transparent var(--ti-hole, 0px), #000 calc(var(--ti-hole, 0px) + 1.5px));
+      mask: radial-gradient(circle at 50% 50%, transparent var(--ti-hole, 0px), #000 calc(var(--ti-hole, 0px) + 1.5px));
+      box-shadow: inset 0 0 120px rgba(0, 0, 0, 0.6); }
+    /* the twelve leaves of the shutter, each on its rivet outside the frame */
+    .ti-leaves { position: absolute; inset: 0; }
+    .ti-leaves i { position: absolute; aspect-ratio: 1; background: url('../../assets/peaks/iris_blade.webp') center / 100% 100% no-repeat;
+      transform-origin: 19.4% 57%; transform: rotate(calc(var(--a) - var(--ti-phi, 0deg))); will-change: transform; }
+    .ti-leaves i:nth-child(odd) { filter: brightness(0.86); }
+    @keyframes ti-clear { to { --ti-clear: 120%; } }
+
+    /* the dome call on a reward */
+    .tf-call { display: flex; align-items: center; gap: 14px; margin: 0 0 14px; padding: 12px 16px; border-radius: 12px;
+      background: linear-gradient(135deg, rgba(22, 40, 78, 0.9), rgba(9, 15, 30, 0.94)); border: 1px solid rgba(243, 207, 122, 0.5);
+      box-shadow: inset 0 1px 0 rgba(255, 236, 179, 0.12), 0 8px 20px rgba(0, 0, 0, 0.35); }
+    .tf-gores { position: relative; flex: 0 0 46px; width: 46px; height: 46px; border-radius: 50%; border: 2px solid #b08d3c; background: #0b1524; overflow: hidden; }
+    .tf-gores i { position: absolute; inset: 0; background: conic-gradient(from calc(var(--a) * 1deg), rgba(243, 207, 122, 0.95) 0 118deg, transparent 118deg); opacity: 0.08; }
+    .tf-gores i:nth-child(1) { --a: 1; } .tf-gores i:nth-child(2) { --a: 121; } .tf-gores i:nth-child(3) { --a: 241; }
+    .tf-gores i.is-lit { opacity: 1; }
+    .tf-gores i.is-new { animation: tf-light 1.6s 0.9s ease-out both; }
+    .tf-cap { display: grid; gap: 2px; color: #eaf2ff; }
+    .tf-cap b { font: 600 1rem 'Cinzel', 'Fondamento', serif; color: #f6dc9a; letter-spacing: 0.03em; }
+    .tf-cap span { font-size: 0.82rem; letter-spacing: 0.08em; text-transform: uppercase; color: rgba(190, 210, 240, 0.8); }
+    @keyframes tf-light { from { opacity: 0.08; filter: brightness(2.4); } to { opacity: 1; filter: none; } }
+
+    @media (prefers-reduced-motion: reduce) { .tower-iris { display: none !important; } .tf-gores i.is-new { animation: none; } }
+
+/* ---- The Field Wire of Tower I: the note inside the mask (step 82), a voice with no name and the seal of the Order ---- */
+#view-field-wire .chat-bubble-wrap.wire-voice-sealed .chat-sender-name { display: block; color: #f1d58f; font-size: 1.25em; letter-spacing: 0; text-align: center; }
+#view-field-wire .chat-bubble-wrap.wire-voice-sealed .chat-bubble,
+#view-field-wire .chat-bubble-wrap.wire-voice-sealed .chat-bubble.is-long-chat {
+  background: linear-gradient(170deg, rgba(244, 232, 205, 0.97), rgba(226, 208, 170, 0.97));
+  border: 1px solid rgba(160, 120, 60, 0.6);
+  box-shadow: 0 8px 22px rgba(0, 0, 0, 0.5), inset 0 0 26px rgba(150, 110, 50, 0.18);
+}
+#view-field-wire .chat-bubble-wrap.wire-voice-sealed .chat-bubble-text {
+  font-family: 'EB Garamond', Georgia, serif; font-style: italic; font-size: 1.16em; line-height: 1.5; color: #3a2a14; text-align: center;
+}
+#view-field-wire .chat-bubble-wrap.wire-voice-sealed .chat-bubble-time { color: rgba(58, 42, 20, 0.6); }
+
+/* ================================================================== Tower I (S29-S32): Midnight Lapis, Cold Brass & Starlight */
+.is-peak-frame:not(#_) {
+  --pk-sky-0: #040814; --pk-sky-1: #0b1630; --pk-sky-2: #152852; --pk-sky-3: #223c78;
+  --pk-brass: #c6a14f; --pk-brass-hi: #f8e2a4; --pk-brass-lo: #7c6025;
+  --pk-star: #cfe1ff; --pk-star-dim: #9ab5e8; --pk-ivory: #edf3fc; --pk-ivory-dim: #bfd0eb;
+  --pk-ok: #b9f5d0; --pk-err: #ffb4a6;
+  --brass-bright: #f8e2a4; --brass-base: #c6a14f; --brass-dim: rgba(198, 161, 79, 0.36); --brass-glow: rgba(158, 192, 255, 0.42);
+  --parchment: #edf3fc; --parchment-dim: #bfd0eb; --parchment-muted: #8498bd;
+  background: radial-gradient(ellipse at 50% 24%, rgba(22, 42, 86, 0.96) 0%, rgba(4, 8, 20, 0.99) 78%);
+}
+.is-peak-frame:not(#_) .chasm3d-window,
+.is-peak-frame:not(#_) .chasm-workbench-window {
+  background: var(--pk-sky-0);
+  border: 1.5px solid rgba(198, 161, 79, 0.72);
+  box-shadow: 0 26px 70px rgba(0, 0, 0, 0.95), 0 0 0 4px rgba(4, 8, 20, 0.96), 0 0 0 5px rgba(158, 192, 255, 0.25), 0 0 48px rgba(72, 118, 214, 0.24);
+}
+.is-peak-frame:not(#_) .map-frame-corner { display: none !important; }
+.is-peak-frame:not(#_) .chasm-header-bar {
+  background: linear-gradient(180deg, #112142 0%, #0a142c 62%, #070e20 100%) !important;
+  border-bottom: 1px solid rgba(198, 161, 79, 0.34) !important;
+  box-shadow: inset 0 1px 0 rgba(207, 225, 255, 0.12);
+  padding: 10px 16px;
+}
+.is-peak-frame:not(#_) .chasm-header-title { color: var(--pk-brass-hi) !important; text-shadow: 0 1px 0 rgba(0, 0, 0, 0.7), 0 0 18px rgba(158, 192, 255, 0.22); }
+.is-peak-frame:not(#_) .chasm-header-subtitle { color: var(--pk-ivory-dim) !important; }
+.is-peak-frame:not(#_) .chasm-header-icon.tf-act-emblem {
+  display: inline-flex; flex-direction: column; align-items: center; justify-content: center;
+  min-width: 52px; height: 36px; padding: 0 8px; border-radius: 7px; flex: 0 0 auto;
+  background: linear-gradient(160deg, rgba(198, 161, 79, 0.16), rgba(9, 18, 40, 0.9));
+  border: 1px solid rgba(229, 194, 107, 0.52); color: #f8e2a4; font-style: normal;
+}
+.is-peak-frame:not(#_) .tf-act-num { font-family: 'Cinzel', serif; font-size: 0.68rem; font-weight: 700; letter-spacing: 0.13em; line-height: 1; }
+.is-peak-frame:not(#_) .tf-act-sub { font-family: 'Cinzel', serif; font-size: 0.45rem; letter-spacing: 0.14em; opacity: 0.8; margin-top: 3px; text-transform: uppercase; color: #cfe1ff; }
+
+/* Toolbar buttons: uniform 36px A3 layout in sapphire & cold brass */
+.is-peak-frame:not(#_) .chasm-header-bar.gt-bar .gf-tools {
+  display: inline-flex; align-items: center; gap: 4px; margin-right: 4px; flex-wrap: nowrap;
+}
+.is-peak-frame:not(#_) .tf-page-btn { order: 1; }
+.is-peak-frame:not(#_) .gf-satchel { order: 2; }
+.is-peak-frame:not(#_) .tf-guide-btn { order: 3; }
+.is-peak-frame:not(#_) .tf-sep-1 { order: 4; }
+.is-peak-frame:not(#_) .gr-toggle { order: 5; }
+.is-peak-frame:not(#_) #ambience-toggle { order: 6; }
+.is-peak-frame:not(#_) .tf-sep-2 { order: 7; }
+.is-peak-frame:not(#_) .gf-fold { order: 8; }
+.is-peak-frame:not(#_) .gf-full { order: 9; }
+.is-peak-frame:not(#_) .tf-sep-3 { order: 10; }
+.is-peak-frame:not(#_) .tf-tb-sep {
+  width: 1px; height: 18px; background: rgba(158, 192, 255, 0.24); margin: 0 5px; flex: 0 0 1px;
+}
+
+.is-peak-frame:not(#_) .chasm-header-bar.gt-bar :is(.tf-tool-chip, .gf-satchel) {
+  box-sizing: border-box !important; position: relative !important; inset: auto !important; flex: 0 0 auto;
+  width: auto !important; height: 36px !important; min-height: 36px !important; max-height: 36px !important;
+  padding: 0 11px !important; margin: 0 !important; gap: 6px; border-radius: 7px !important;
+  display: inline-flex !important; align-items: center; justify-content: center; cursor: pointer;
+  background: transparent !important; border: 1px solid transparent !important; box-shadow: none !important;
+  color: #dde8fa !important; font-family: 'Cinzel', serif !important; font-size: 0.67rem !important;
+  font-weight: 600 !important; line-height: 1 !important; letter-spacing: 0.09em !important; text-transform: uppercase;
+  white-space: nowrap; transition: background 0.16s ease, color 0.16s ease, border-color 0.16s ease;
+}
+.is-peak-frame:not(#_) .chasm-header-bar.gt-bar .gf-satchel::before { content: none !important; display: none !important; }
+.is-peak-frame:not(#_) .chasm-header-bar.gt-bar .gf-satchel[hidden],
+.is-peak-frame:not(#_) .chasm-header-bar.gt-bar .tf-tool-chip[hidden] { display: none !important; }
+.is-peak-frame:not(#_) .chasm-header-bar.gt-bar :is(.tf-tool-chip, .gf-satchel):hover {
+  background: rgba(198, 161, 79, 0.14) !important; border-color: rgba(248, 226, 164, 0.34) !important; color: #ffffff !important;
+}
+.is-peak-frame:not(#_) .chasm-header-bar.gt-bar :is(.tf-tool-chip, .gf-satchel):focus-visible {
+  outline: 2px solid var(--pk-brass-hi) !important; outline-offset: 2px;
+}
+
+.is-peak-frame:not(#_) .chasm-header-bar.gt-bar :is(.gr-toggle, #ambience-toggle, .gf-fold, .gf-full) {
+  box-sizing: border-box !important; width: 36px !important; height: 36px !important; min-height: 36px !important; max-height: 36px !important;
+  border-radius: 7px !important; background: rgba(158, 192, 255, 0.06) !important;
+  border: 1px solid rgba(158, 192, 255, 0.24) !important; color: #dbe7fc !important; box-shadow: none !important;
+}
+.is-peak-frame:not(#_) .chasm-header-bar.gt-bar :is(.gr-toggle, #ambience-toggle, .gf-fold, .gf-full)::before {
+  width: 17px !important; height: 17px !important;
+}
+.is-peak-frame:not(#_) .chasm-header-bar.gt-bar :is(.gr-toggle, #ambience-toggle, .gf-fold, .gf-full):hover {
+  color: #ffffff !important; border-color: rgba(248, 226, 164, 0.48) !important;
+  background: rgba(198, 161, 79, 0.14) !important; transform: none;
+}
+.is-peak-frame:not(#_) .chasm-header-bar.gt-bar :is(.gr-toggle, #ambience-toggle)::after {
+  content: ''; position: absolute; bottom: 4px; right: 5px; width: 4px; height: 4px; border-radius: 50%;
+  background: rgba(158, 192, 255, 0.3); pointer-events: none;
+}
+.is-peak-frame:not(#_) .chasm-header-bar.gt-bar .gr-toggle:not(.is-off)::after,
+.is-peak-frame:not(#_) .chasm-header-bar.gt-bar #ambience-toggle:not([aria-pressed="true"])::after {
+  background: #f6d57a; box-shadow: 0 0 6px rgba(246, 213, 122, 0.9);
+}
+.is-peak-frame:not(#_) .chasm-header-bar.gt-bar :is(.gr-toggle.is-off, #ambience-toggle[aria-pressed="true"]) {
+  color: var(--parchment-muted) !important; background: rgba(6, 11, 24, 0.72) !important;
+}
+.is-peak-frame:not(#_) .chasm-header-bar.gt-bar .gf-btn[aria-pressed="true"]:not(.gr-toggle) {
+  background: rgba(198, 161, 79, 0.18) !important; border-color: rgba(248, 226, 164, 0.52) !important;
+}
+.is-peak-frame:not(#_) .chasm-header-bar.gt-bar .chasm-close-btn {
+  box-sizing: border-box !important; width: 36px !important; height: 36px !important; min-height: 36px !important; max-height: 36px !important;
+  border-radius: 7px !important; border: 1px solid rgba(242, 148, 136, 0.45) !important;
+  background: rgba(88, 24, 38, 0.56) !important; color: #ffd9d2 !important; box-shadow: none !important;
+}
+.is-peak-frame:not(#_) .chasm-header-bar.gt-bar .chasm-close-btn::before { width: 16px !important; height: 16px !important; }
+.is-peak-frame:not(#_) .chasm-header-bar.gt-bar .chasm-close-btn:hover {
+  color: #ffffff !important; border-color: rgba(255, 164, 148, 0.85) !important; background: linear-gradient(145deg, #742030, #380d16) !important;
+}
+@media (max-width: 760px) {
+  .is-peak-frame:not(#_) .chasm-header-bar.gt-bar :is(.tf-tool-chip, .gf-satchel) { width: 36px !important; padding: 0 !important; }
+  .is-peak-frame:not(#_) .chasm-header-bar.gt-bar :is(.tf-tool-chip, .gf-satchel) span { display: none; }
+}
+@media (max-width: 520px) {
+  .is-peak-frame:not(#_) .chasm-header-bar.gt-bar :is(.tf-tool-chip, .gf-satchel, .gr-toggle, #ambience-toggle, .gf-fold, .gf-full, .chasm-close-btn) {
+    width: 44px !important; height: 44px !important; min-height: 44px !important; max-height: 44px !important;
+  }
+}
+/* a phone held sideways (under 430 px tall): one slim row, as in the Stage frame, so the room is not a thin strip under a
+   two-line title and its subtitle (S32 at 844×390, 8-12) */
+@media (max-height: 430px) and (min-width: 521px) {
+  .is-peak-frame:not(#_) .chasm-header-bar.gt-bar { padding: 4px 12px; min-height: 0; }
+  .is-peak-frame:not(#_) .chasm-header-bar.gt-bar > .chasm-header-title-wrap { flex: 1 1 0; min-width: 0; gap: 8px; }
+  .is-peak-frame:not(#_) .chasm-header-bar.gt-bar > .chasm-header-title-wrap > div { min-width: 0; }
+  .is-peak-frame:not(#_) .chasm-header-title { font-size: 0.86rem !important; line-height: 1.2; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+  .is-peak-frame:not(#_) .chasm-header-subtitle { display: none !important; }
+  .is-peak-frame:not(#_) .chasm-header-icon.tf-act-emblem { height: 30px; min-width: 44px; padding: 0 6px; }
+  .is-peak-frame:not(#_) .chasm-header-bar.gt-bar :is(.tf-tool-chip, .gf-satchel) { width: 36px !important; padding: 0 !important; }
+  .is-peak-frame:not(#_) .chasm-header-bar.gt-bar :is(.tf-tool-chip, .gf-satchel) span { display: none; }
+}
+@media (max-height: 430px) and (min-width: 521px) and (pointer: coarse) {
+  .is-peak-frame:not(#_) .chasm-header-bar.gt-bar :is(.tf-tool-chip, .gf-satchel) { width: 44px !important; }
+}
+
+/* Side panel: A1 tabs + A3 open Midnight-Lapis programme */
+.is-peak-frame:not(#_) .chasm3d-panel {
+  background: linear-gradient(180deg, #0a142c 0%, #050a18 100%) !important;
+  border-left: 1px solid rgba(198, 161, 79, 0.28) !important;
+}
+.is-peak-frame:not(#_) .calm-panel .calm-now,
+.is-peak-frame:not(#_) .calm-panel .calm-notes { gap: 11px; padding: 12px 16px 16px; }
+.is-peak-frame:not(#_) .calm-tabs {
+  display: flex; gap: 22px; padding: 8px 18px 0;
+  background: rgba(8, 16, 36, 0.98); border-bottom: 1px solid rgba(198, 161, 79, 0.22);
+}
+.is-peak-frame:not(#_) .calm-tab {
+  flex: 0 0 auto; min-height: 34px; padding: 0 2px 7px; border: 0; border-bottom: 2px solid transparent;
+  border-radius: 0; background: none; box-shadow: none; font-size: 0.74rem; letter-spacing: 0.16em;
+  color: #8ea2c8; display: inline-flex; align-items: center; gap: 6px;
+}
+.is-peak-frame:not(#_) .calm-tab:hover { color: #ffffff; border-bottom-color: rgba(248, 226, 164, 0.45); }
+.is-peak-frame:not(#_) .calm-tab.is-on {
+  background: none; border-bottom-color: #e5c26b; color: #f8e2a4; box-shadow: none;
+}
+.is-peak-frame:not(#_) .calm-tab:focus-visible { outline-color: var(--pk-brass-hi); }
+.is-peak-frame:not(#_) .tf-notes-badge {
+  font-size: 0.58rem; padding: 1px 6px; border-radius: 99px;
+  background: rgba(198, 161, 79, 0.18); color: #f4d68c; font-family: 'Cinzel', serif;
+}
+
+/* Hermes Field Wire: borderless editorial quotation */
+.is-peak-frame:not(#_) .calm-bubble {
+  grid-template-columns: 1fr; padding: 2px 4px; background: none; border: 0; border-radius: 0; box-shadow: none;
+}
+.is-peak-frame:not(#_) .calm-medal,
+.is-peak-frame:not(#_) .calm-book { display: none !important; }
+.is-peak-frame:not(#_) .chasm3d-voice-label { color: #e5c26b; font-size: 0.62rem; letter-spacing: 0.16em; }
+.is-peak-frame:not(#_) .tf-wire-dot {
+  display: inline-block; width: 6px; height: 6px; border-radius: 50%; margin-right: 6px; vertical-align: middle;
+  background: #f6d57a; box-shadow: 0 0 8px rgba(246, 213, 122, 0.9);
+}
+.is-peak-frame:not(#_) .chasm3d-voice { color: var(--pk-ivory); font-size: 0.95rem; line-height: 1.42; font-style: italic; }
+.is-peak-frame:not(#_) .calm-more { color: var(--pk-star); min-height: 28px; margin: -2px 0 -4px; font-size: 0.78rem; }
+
+/* Ornamental cold-brass dividers */
+.is-peak-frame:not(#_) .tf-orn-rule {
+  display: flex; align-items: center; gap: 10px; color: rgba(229, 194, 107, 0.58); font-size: 0.62rem; margin: -2px 0;
+}
+.is-peak-frame:not(#_) .tf-orn-rule[hidden] { display: none !important; }
+.is-peak-frame:not(#_) .tf-orn-rule::before,
+.is-peak-frame:not(#_) .tf-orn-rule::after {
+  content: ''; flex: 1; height: 1px; background: linear-gradient(90deg, transparent, rgba(198, 161, 79, 0.36), transparent);
+}
+
+/* Connected stepper on multi-step rooms; hidden on 1-part rooms */
+.is-peak-frame:not(#_) .calm-track.tf-track-single { display: none !important; }
+.is-peak-frame:not(#_) .calm-track.tf-stepper { display: flex; align-items: center; flex-wrap: nowrap; gap: 0; padding: 2px 0; }
+.is-peak-frame:not(#_) .calm-track.tf-stepper .calm-chip { min-height: 32px; padding: 0 11px; font-size: 0.82rem; flex: 0 0 auto; }
+.is-peak-frame:not(#_) .calm-track.tf-stepper .calm-chip.is-now { flex: 1 1 auto; }
+.is-peak-frame:not(#_) .tf-step-rail { flex: 0 0 14px; height: 1.5px; background: rgba(158, 192, 255, 0.24); }
+.is-peak-frame:not(#_) .tf-step-rail.is-lit { background: rgba(229, 194, 107, 0.85); }
+.is-peak-frame:not(#_) .calm-chip { border-color: rgba(158, 192, 255, 0.24); color: var(--parchment-muted); }
+.is-peak-frame:not(#_) .calm-chip.is-now { color: var(--pk-brass-hi); border-color: rgba(248, 226, 164, 0.68); background: rgba(248, 226, 164, 0.1); box-shadow: 0 0 16px rgba(158, 192, 255, 0.14); }
+.is-peak-frame:not(#_) .calm-chip.is-done { color: var(--pk-ok); border-color: rgba(185, 245, 208, 0.35); }
+
+/* Active task directly on Midnight Lapis; Guide moved to top bar */
+.is-peak-frame:not(#_) .calm-panel :is(.calm-step, .calm-part.calm-step, .laby3d-game.calm-step):not(.calm-off) {
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+  background: transparent;
+  border: 0;
+  border-radius: 0;
+  box-shadow: none;
+  padding: 4px 2px 6px;
+}
+.is-peak-frame:not(#_) .calm-step .monolith-game-inner {
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+}
+.is-peak-frame:not(#_) .calm-step .chasm3d-where:not(.calm-head) {
+  margin: 0;
+  padding: 2px 0 2px 12px;
+  border-left: 2px solid rgba(229, 194, 107, 0.52);
+  line-height: 1.5;
+  color: var(--pk-ivory);
+}
+.is-peak-frame:not(#_) .calm-step .chasm3d-where.calm-head {
+  padding: 0;
+  margin: 0;
+}
+.is-peak-frame:not(#_) .calm-step > p,
+.is-peak-frame:not(#_) .calm-step .monolith-game-inner > p {
+  margin: 0;
+  line-height: 1.5;
+}
+.is-peak-frame:not(#_) .calm-step > .chasm3d-btn,
+.is-peak-frame:not(#_) .calm-step .monolith-game-inner > .chasm3d-btn {
+  flex: 0 0 auto;
+  width: 100%;
+  margin: 0;
+  min-height: 44px;
+  padding: 11px 16px;
+  box-sizing: border-box;
+}
+.is-peak-frame:not(#_) .calm-step :is(.colddome-row, .burntchart-keys, .alignment-table, .alignment-turns, .fourthdoor-picker, .fourthdoor-turns, .fourthdoor-things, .fourthdoor-voices, .fourthdoor-knocks, .burntchart-count, .fourthdoor-aurelia, .alignment-switch) {
+  margin: 0;
+}
+.is-peak-frame:not(#_) .calm-step :is(.colddome-row, .fourthdoor-turns, .fourthdoor-things) {
+  gap: 10px;
+}
+.is-peak-frame:not(#_) .calm-step :is(.burntchart-keys, .alignment-turns, .alignment-table) {
+  gap: 8px;
+}
+.is-peak-frame:not(#_) .calm-step .fourthdoor-knocks:empty,
+.is-peak-frame:not(#_) .calm-step .monolith-feedback:empty {
+  display: none;
+}
+.is-peak-frame:not(#_) .calm-head-icon {
+  width: 34px; height: 34px; border-radius: 50%;
+  background: rgba(158, 192, 255, 0.1); border-color: rgba(248, 226, 164, 0.48); color: var(--pk-brass-hi); font-size: 1rem;
+}
+.is-peak-frame:not(#_) .calm-kicker { color: var(--pk-star-dim); font-size: 0.6rem; }
+.is-peak-frame:not(#_) .calm-head-title { color: var(--pk-brass-hi); font-size: 0.98rem; }
+.is-peak-frame:not(#_) .calm-head-desc { color: var(--pk-ivory); font-size: 0.86rem; }
+.is-peak-frame:not(#_) .calm-panel .chasm3d-help { display: none !important; }
+.is-peak-frame:not(#_) :is(.chasm3d-panel p, .chasm3d-panel li) { color: var(--pk-ivory); }
+.is-peak-frame:not(#_) .chasm3d-panel :is(strong, b):not(.calm-head-title) { color: var(--pk-brass-hi); }
+
+/* Coherent NOTES Tab */
+.is-peak-frame:not(#_) .calm-notes .chasm3d-laws {
+  background: rgba(12, 22, 48, 0.66); border: 1px solid rgba(158, 192, 255, 0.22); border-radius: 8px; padding: 8px 12px;
+}
+.is-peak-frame:not(#_) .calm-notes-title { color: #e5c26b; font-size: 0.64rem; letter-spacing: 0.14em; }
+.is-peak-frame:not(#_) .calm-log li {
+  background: rgba(12, 22, 48, 0.56); border-left: 2px solid rgba(229, 194, 107, 0.45);
+  border-radius: 0 7px 7px 0; color: var(--pk-ivory); font-size: 0.86rem;
+}
+.is-peak-frame:not(#_) .hint-ladder { border-color: rgba(158, 192, 255, 0.32); border-left-color: var(--pk-brass-hi); background: rgba(14, 26, 56, 0.68); color: var(--pk-ivory); }
+
+/* Elevated Tower I Button Hierarchy */
+.is-peak-frame:not(#_) .chasm3d-btn {
+  border: 1px solid rgba(198, 161, 79, 0.56);
+  background: linear-gradient(155deg, #1b3160 0%, #101e40 55%, #081126 100%);
+  color: var(--pk-ivory);
+  border-radius: 10px;
+  box-shadow: inset 0 1px 0 rgba(207, 225, 255, 0.2), inset 0 -1px 0 rgba(0, 0, 0, 0.55), 0 4px 12px rgba(0, 0, 0, 0.42);
+}
+.is-peak-frame:not(#_) .chasm3d-btn:hover:not(:disabled) {
+  border-color: var(--pk-brass-hi);
+  color: #ffffff;
+  background: linear-gradient(155deg, #254280 0%, #162a58 55%, #0c1734 100%);
+  box-shadow: inset 0 1px 0 rgba(255, 240, 194, 0.32), 0 6px 20px rgba(126, 168, 255, 0.22);
+}
+.is-peak-frame:not(#_) .chasm3d-btn.is-way,
+.is-peak-frame:not(#_) .chasm3d-howto-next,
+.is-peak-frame:not(#_) .chasm3d-reward-wire {
+  border: 1px solid #fff3c9 !important;
+  background: linear-gradient(160deg, #fff1c2 0%, #f1ca69 40%, #b88a2e 72%, #e6be60 100%) !important;
+  color: #140d04 !important;
+  font-weight: 700;
+  text-shadow: 0 1px 0 rgba(255, 255, 255, 0.45);
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.78), 0 0 0 1px rgba(4, 8, 20, 0.9), 0 6px 20px rgba(241, 202, 105, 0.34) !important;
+}
+.is-peak-frame:not(#_) .chasm3d-btn.is-way:hover:not(:disabled),
+.is-peak-frame:not(#_) .chasm3d-howto-next:hover:not(:disabled),
+.is-peak-frame:not(#_) .chasm3d-reward-wire:hover {
+  filter: brightness(1.07);
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.9), 0 0 0 1px rgba(4, 8, 20, 0.9), 0 8px 26px rgba(248, 226, 164, 0.5) !important;
+}
+.is-peak-frame:not(#_) .chasm3d-help {
+  background: rgba(12, 22, 46, 0.62);
+  border-style: dashed;
+  border-color: rgba(158, 192, 255, 0.38);
+  color: var(--pk-star);
+}
+.is-peak-frame:not(#_) .chasm3d-help:hover:not(:disabled) {
+  background: rgba(20, 36, 74, 0.85);
+  border-color: rgba(207, 225, 255, 0.75);
+  border-style: solid;
+}
+
+/* Sculpted Tower I Station Controls (picker buttons & cards) */
+#modal-cold-dome .colddome-pick,
+#modal-alignment .alignment-row,
+#modal-fourth-door .fourthdoor-pick {
+  background: linear-gradient(155deg, rgba(22, 38, 76, 0.88), rgba(10, 18, 38, 0.94));
+  border-color: rgba(198, 161, 79, 0.46);
+  box-shadow: inset 0 1px 0 rgba(207, 225, 255, 0.14), 0 4px 10px rgba(0, 0, 0, 0.4);
+  transition: transform 0.15s ease, border-color 0.2s ease, box-shadow 0.2s ease, background 0.2s ease;
+}
+#modal-cold-dome .colddome-pick:hover,
+#modal-alignment .alignment-row:hover,
+#modal-fourth-door .fourthdoor-pick:hover {
+  border-color: var(--pk-brass-hi);
+  transform: translateY(-1px);
+  box-shadow: inset 0 1px 0 rgba(255, 240, 194, 0.25), 0 6px 14px rgba(0, 0, 0, 0.5);
+}
+#modal-cold-dome .colddome-pick.is-on,
+#modal-fourth-door .fourthdoor-pick[aria-pressed="true"] {
+  background: linear-gradient(160deg, #fff1c2, #f1ca69 48%, #c09133);
+  border-color: #fff3c9;
+  color: #140d04;
+  box-shadow: 0 0 16px rgba(248, 226, 164, 0.42);
+}
+#modal-fourth-door .fourthdoor-pick[aria-pressed="true"] :is(small, b) { color: #140d04; }
+
+/* How-to, Radio & Victory cards under Tower I */
+.is-peak-frame:not(#_) .game-radio { background: rgba(7, 13, 28, 0.94); border-color: rgba(198, 161, 79, 0.6); }
+.is-peak-frame:not(#_) .chasm3d-howto { background: rgba(4, 8, 20, 0.84); }
+.is-peak-frame:not(#_) .chasm3d-howto-card {
+  border: 1.5px solid rgba(198, 161, 79, 0.72);
+  background: linear-gradient(170deg, #132347 0%, #070e20 75%);
+  box-shadow: 0 20px 52px rgba(0, 0, 0, 0.85), 0 0 0 4px rgba(4, 8, 20, 0.9), 0 0 0 5px rgba(158, 192, 255, 0.22);
+  color: var(--pk-ivory);
+}
+.is-peak-frame:not(#_) .chasm3d-howto-card h3 { color: var(--pk-brass-hi); }
+.is-peak-frame:not(#_) .chasm-victory-card {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  background: linear-gradient(155deg, rgba(18, 34, 70, 0.95), rgba(7, 13, 28, 0.98));
+  border: 1.5px solid var(--pk-brass-hi);
+  box-shadow: 0 0 0 3px rgba(4, 8, 20, 0.9), 0 0 32px rgba(158, 192, 255, 0.24);
+}
+.is-peak-frame:not(#_) .chasm-victory-card > .chasm3d-btn {
+  flex: 0 0 auto;
+  width: 100%;
+  margin: 0;
+}

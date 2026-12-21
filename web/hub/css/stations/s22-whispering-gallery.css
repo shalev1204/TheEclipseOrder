@@ -1,0 +1,125 @@
+    /* ---- Station 22 · The Whispering Gallery ---- */
+    .gallery-lead { margin: 0 0 8px; font-size: 0.84rem; }
+    .gallery-speaker:empty { display: none; }
+    .gallery-sound { margin: 0 0 8px; font-size: 0.76rem; color: #b8a07a; }
+    .gallery-hall {
+      border: 1px solid rgba(201, 154, 59, 0.45);
+      border-radius: 12px;
+      background: #0a0709;
+      box-shadow: inset 0 0 40px rgba(0, 0, 0, 0.9);
+      overflow: hidden;
+      line-height: 0;
+    }
+    .gallery-plan { display: block; width: 100%; height: auto; touch-action: none; cursor: crosshair; user-select: none; -webkit-user-select: none; }
+    .gallery-plan[aria-disabled="true"] { cursor: default; }
+    .gallery-plan:focus-visible { outline: 3px solid #fde68a; outline-offset: -3px; }
+    .gallery-wall-out { fill: none; stroke: rgba(201, 154, 59, 0.35); stroke-width: 4; }
+    .gallery-floor { fill: rgba(246, 227, 176, 0.04); stroke: #f3e2b8; stroke-width: 3; }
+    .gallery-axis { stroke: rgba(246, 227, 176, 0.28); stroke-width: 2; stroke-dasharray: 10 10; }
+    .gallery-column { fill: rgba(246, 227, 176, 0.12); stroke: #f3e2b8; stroke-width: 2.4; }
+    .gallery-door { fill: #0a0709; }
+    .gallery-label { fill: #d8c08a; font-size: 26px; font-family: inherit; }
+    .gallery-scale { fill: #f3e2b8; }
+    .gallery-scale.is-odd { fill: rgba(246, 227, 176, 0.25); }
+    .gallery-wave { fill: none; stroke: #9cc8e6; stroke-width: 3; }
+    .gallery-hermes-ring { fill: rgba(253, 230, 138, 0.15); stroke: #fde68a; stroke-width: 3; }
+    .gallery-hermes-dot { fill: #fde68a; }
+    .gallery-where { margin-top: 8px; font-size: 0.82rem; }
+    .gallery-heard { margin: 6px 0 0; padding: 8px 10px; border-left: 3px solid rgba(156, 200, 230, 0.6); font-style: italic; font-size: 0.86rem; line-height: 1.45; color: #e8dcc0; background: rgba(156, 200, 230, 0.06); border-radius: 0 8px 8px 0; word-break: break-word; }
+    .gallery-heard.is-faint { color: #a99c84; }
+    .gallery-actions { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 10px; }
+    .gallery-bells { display: flex; justify-content: center; align-items: flex-end; gap: 6px; margin: 6px 0 10px; flex-wrap: wrap; }
+    .gallery-bell {
+      --size: 1;
+      width: calc(36px + 24px * var(--size)); min-height: 72px;
+      display: flex; flex-direction: column; align-items: center; justify-content: flex-end; gap: 2px;
+      padding: 6px 4px; border-radius: 10px; border: 1px solid rgba(201, 154, 59, 0.5);
+      background: rgba(20, 8, 16, 0.75); color: #f7dc8c; cursor: pointer; font: inherit; font-size: 0.78rem;
+      transition: background 0.15s ease, transform 0.15s ease;
+    }
+    .gallery-bell svg { width: calc(22px + 24px * var(--size)); height: auto; fill: rgba(247, 220, 140, 0.18); stroke: #f7dc8c; stroke-width: 3; }
+    .gallery-bell:disabled { cursor: default; opacity: 0.75; }
+    .gallery-bell:focus-visible { outline: 3px solid #fde68a; outline-offset: 2px; }
+    .gallery-bell.is-ringing { background: rgba(247, 220, 140, 0.35); transform: translateY(-3px); }
+    .gallery-bell.is-ringing svg { fill: #f7dc8c; }
+    .gallery-played { display: flex; justify-content: center; gap: 8px; margin-bottom: 8px; }
+    .gallery-played-dot { width: 14px; height: 14px; border-radius: 50%; border: 1px dashed rgba(201, 154, 59, 0.6); }
+    .gallery-played-dot.is-on { border-style: solid; border-color: #f7dc8c; background: #f7dc8c; }
+    /* the bell of the note Aurelia's tuning pebble rang: a gold star on lapis, like the pebble itself (strikePebble) */
+    .gallery-bell.is-pebble { position: relative; border-color: #fde68a; box-shadow: 0 0 0 1px rgba(253, 230, 138, 0.45), 0 0 14px rgba(253, 230, 138, 0.28); }
+    .gallery-bell.is-pebble::after {
+      content: '✦'; position: absolute; top: -9px; right: -7px; width: 20px; height: 20px; border-radius: 50%;
+      display: grid; place-items: center; font-size: 11px; line-height: 1; color: #fde68a;
+      background: radial-gradient(circle at 35% 30%, #3b5bb5, #1e2f6e 70%); border: 1px solid #fde68a; box-shadow: 0 1px 4px rgba(0, 0, 0, 0.5);
+    }
+    .gallery-bell.is-pebble-new { animation: gallery-pebble-ring 1.4s ease-out; }
+    .gallery-bell.is-pebble-new::after { animation: gallery-pebble-star 0.9s cubic-bezier(0.2, 1.6, 0.4, 1); }
+    @keyframes gallery-pebble-ring { 0% { box-shadow: 0 0 0 0 rgba(253, 230, 138, 0.75); } 70% { box-shadow: 0 0 0 16px rgba(253, 230, 138, 0); } 100% { box-shadow: 0 0 0 1px rgba(253, 230, 138, 0.45), 0 0 14px rgba(253, 230, 138, 0.28); } }
+    @keyframes gallery-pebble-star { 0% { transform: scale(0) rotate(-90deg); opacity: 0; } 100% { transform: scale(1) rotate(0); opacity: 1; } }
+    @media (prefers-reduced-motion: reduce) { .gallery-bell { transition: none; } .gallery-bell.is-ringing { transform: none; } .gallery-bell.is-pebble-new, .gallery-bell.is-pebble-new::after { animation: none; } }
+    /* where he listened in vain: a cross on the plan for each place, the newest drawn in, the older ones fading (paintMisses) */
+    .gallery-miss line { stroke: #f0a58f; stroke-width: 4.5; stroke-linecap: round; }
+    .gallery-miss.is-new line { stroke-dasharray: 40; animation: gallery-miss-draw 0.45s ease-out both; }
+    @keyframes gallery-miss-draw { from { stroke-dashoffset: 40; } to { stroke-dashoffset: 0; } }
+    /* the tune written down as the niche plays it (paintHeard) */
+    .gallery-heard-tune { display: flex; align-items: center; justify-content: center; gap: 10px; flex-wrap: wrap; }
+    .gallery-heard-label { font-family: 'Cinzel', serif; font-size: 0.7rem; letter-spacing: 0.08em; text-transform: uppercase; color: #b8a07a; }
+    .gallery-heard-notes { display: flex; gap: 5px; }
+    .gallery-heard-note {
+      width: 24px; height: 24px; border-radius: 50%; box-sizing: border-box; display: inline-flex; align-items: center; justify-content: center;
+      font: 700 0.8rem 'Cinzel', serif; color: rgba(201, 154, 59, 0.6); border: 1px dashed rgba(201, 154, 59, 0.45);
+    }
+    .gallery-heard-note.is-on { color: #2a1a0c; background: #c8dcf0; border: 1px solid #e6f0fa; }
+    .gallery-heard-note.is-new { animation: gallery-note-in 0.4s ease-out both; }
+    @keyframes gallery-note-in { from { transform: scale(1.6); box-shadow: 0 0 14px rgba(200, 220, 240, 0.9); } to { transform: none; box-shadow: none; } }
+    /* her answer: the six dots shake and empty on a wrong tune, and turn gold from the last to the first on the mirrored one */
+    .gallery-played.is-miss { animation: gallery-dots-shake 0.5s ease both; }
+    .gallery-played.is-miss .gallery-played-dot.is-on { border-color: #f0a58f; background: #f0a58f; transition: background 0.5s ease 0.2s, border-color 0.5s ease 0.2s; }
+    @keyframes gallery-dots-shake { 0%, 100% { transform: none; } 20% { transform: translateX(-6px); } 40% { transform: translateX(5px); } 60% { transform: translateX(-3px); } 80% { transform: translateX(2px); } }
+    .gallery-played.is-win .gallery-played-dot { animation: gallery-dot-gold 0.42s ease-out var(--d, 0s) both; }
+    @keyframes gallery-dot-gold { 0% { transform: none; } 45% { transform: scale(1.7); background: #fff4cf; border-color: #fff4cf; box-shadow: 0 0 16px rgba(253, 230, 138, 0.95); } 100% { transform: scale(1.15); background: #fde68a; border-color: #fde68a; box-shadow: 0 0 8px rgba(253, 230, 138, 0.7); } }
+    @media (prefers-reduced-motion: reduce) { .gallery-miss.is-new line, .gallery-heard-note.is-new, .gallery-played.is-miss, .gallery-played.is-win .gallery-played-dot { animation: none; } }
+    /* the reward (hub/js/reward-screen.js): the raiders' six bells, then the same six in the mirror, ringing in one by one */
+    .chasm3d-reward.is-on .gallery-rw-bell { animation: chasm-rise 0.45s ease var(--t) both; }
+    /* (the shared .rw-map svg rule makes plans square: the tune is two wide rows) */
+    /* the mirror between the two rows, and a thread of gold from each of their bells to its place in hers (rewardTune) */
+    .gallery-rw-mirror line { stroke: #8b1e2e; stroke-width: 0.8; stroke-dasharray: 3 2.4; opacity: 0.6; }
+    .gallery-rw-mirror circle { fill: #f4ecde; stroke: #8b1e2e; stroke-width: 0.9; }
+    .gallery-reward .rw-note { position: relative; margin: 6px auto 10px; max-width: 300px; filter: drop-shadow(0 6px 10px rgba(0, 0, 0, 0.5)); transform: rotate(-1.6deg); }
+    .gallery-reward .rw-note img { display: block; width: 100%; height: auto; border-radius: 3px; }
+    .gallery-reward .rw-note figcaption { position: absolute; inset: 0; display: flex; align-items: center; justify-content: center; padding: 8% 12%; text-align: center; }
+    .gallery-reward .rw-note figcaption span { font: italic 600 1.55rem/1.2 'EB Garamond', Georgia, serif; color: #3a2414; text-shadow: 0 0 1px rgba(58, 36, 20, 0.35); transform: rotate(-1.2deg); }
+    .chasm3d-reward.is-on .rw-note { animation: chasm-rise 0.6s ease var(--t) both; }
+    .gallery-rw-label { paint-order: stroke; stroke: #f4ecde; stroke-width: 2.6px; stroke-linejoin: round; }
+    .gallery-rw-thread { fill: none; stroke: #c9962f; stroke-width: 1.1; stroke-linecap: round; opacity: 0.6; }
+    .chasm3d-reward.is-on .gallery-rw-mirror { animation: chasm-rise 0.5s ease var(--t) both; }
+    .chasm3d-reward.is-on .gallery-rw-thread { stroke-dasharray: 1; stroke-dashoffset: 1; animation: gallery-rw-thread 0.32s ease-out var(--t) forwards; }
+    @keyframes gallery-rw-thread { to { stroke-dashoffset: 0; } }
+    @media (prefers-reduced-motion: reduce) { .chasm3d-reward.is-on .gallery-rw-thread, .chasm3d-reward.is-on .gallery-rw-mirror { animation: none; stroke-dashoffset: 0; } }
+    .gallery-reward .rw-grid { align-items: start; }
+    .gallery-reward .rw-map svg.gallery-rw-tune { display: block; width: 100%; max-width: 340px; height: auto; aspect-ratio: 162 / 92; margin: 6px auto 8px; }
+    /* 7-12-2026 · the frame of Act II and the echo of Act III (scratch/verifications/longer_games/s22/DESIGN.md).
+       Every place of the frame is the same width; the bell in it is drawn at its own size and shine (the deeper, the bigger and
+       duller), so that the frame can be sorted by eye as well as by ear */
+    .gallery-bell { width: 50px; }
+    .gallery-bells { flex-wrap: nowrap; gap: 5px; }
+    .gallery-bell svg { width: calc(8px + 38px * var(--size, 1)); fill: rgba(247, 220, 140, var(--shine, 0.18)); transition: transform 0.25s ease; }
+    .gallery-bell span { font-size: 0.72rem; color: #b8a07a; }
+    .gallery-bell.is-empty svg { opacity: 0; }
+    .gallery-bell.is-empty { border-style: dashed; background: rgba(20, 8, 16, 0.35); }
+    .gallery-bell.is-lifted { border-color: #fde68a; background: rgba(253, 230, 138, 0.16); box-shadow: 0 0 0 2px rgba(253, 230, 138, 0.35), 0 0 16px rgba(253, 230, 138, 0.3); }
+    .gallery-bell.is-lifted svg { transform: translateY(-6px) rotate(-6deg); }
+    .gallery-bell.is-floor { margin-left: 6px; border-color: rgba(168, 152, 127, 0.55); background: rgba(40, 30, 22, 0.6); }
+    .gallery-bell.is-floor svg { transform: rotate(80deg) scale(0.9); }
+    .gallery-bell.is-floor.is-lifted svg { transform: translateY(-6px) rotate(-6deg); }
+    .gallery-latches { display: flex; justify-content: center; gap: 10px; }
+    .gallery-latch { width: 30px; height: 14px; border-radius: 7px; border: 1px solid rgba(201, 154, 59, 0.6); background: linear-gradient(90deg, #5a4626 0 70%, rgba(20, 8, 16, 0.6) 70%); transition: background 0.4s ease, box-shadow 0.4s ease; }
+    .gallery-latch.is-open { background: linear-gradient(90deg, #fde68a 0 30%, rgba(20, 8, 16, 0.4) 30%); border-color: #fde68a; box-shadow: 0 0 10px rgba(253, 230, 138, 0.45); }
+    .gallery-latch.is-new { animation: gallery-latch-slide 0.7s cubic-bezier(0.2, 1.4, 0.4, 1); }
+    @keyframes gallery-latch-slide { from { transform: scale(1.35); box-shadow: 0 0 22px rgba(253, 230, 138, 0.95); } to { transform: none; } }
+    .gallery-ring { font-weight: 600; color: #fde68a; border-color: rgba(253, 230, 138, 0.55); }
+    /* "Hear it again" waits while the echo dies away: a bar fills along its foot */
+    .gallery-again { position: relative; overflow: hidden; }
+    .gallery-again.is-waiting::after { content: ''; position: absolute; left: 0; bottom: 0; height: 3px; width: 100%; background: #9cc8e6; transform-origin: left; animation: gallery-echo-wait var(--wait, 10s) linear both; }
+    @keyframes gallery-echo-wait { from { transform: scaleX(0); } to { transform: scaleX(1); } }
+    @media (prefers-reduced-motion: reduce) { .gallery-bell svg, .gallery-latch { transition: none; } .gallery-latch.is-new, .gallery-again.is-waiting::after { animation: none; } }

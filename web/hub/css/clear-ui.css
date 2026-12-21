@@ -1,0 +1,137 @@
+/* The clear games (clear-ui.js): a station opts in with data-clear-ui on its modal. */
+
+/* ---- the Wire over the scene (11-12, the Operator's option C): a Field Wire notification, one slim strip at the top
+   centre, in the Wire's own palette (bubble rgba(16,12,14)→rgba(8,6,8), copper edge, silver Cinzel names, Inter text) ---- */
+[data-clear-ui] .cu-wire {
+  position: absolute; left: 50%; top: 12px; transform: translateX(-50%); z-index: 41; width: min(470px, 50%);
+  display: flex; flex-direction: column; align-items: stretch; gap: 6px; pointer-events: none;
+}
+[data-clear-ui] .cu-msg {
+  pointer-events: auto; cursor: pointer; display: flex; align-items: flex-start; gap: 10px; max-width: 100%;
+  padding: 9px 14px 10px 10px; border-radius: 14px; backdrop-filter: blur(6px); -webkit-backdrop-filter: blur(6px);
+  background: linear-gradient(145deg, rgba(26, 16, 20, 0.88), rgba(10, 6, 9, 0.92));
+  border: 1px solid rgba(226, 150, 96, 0.38);
+  box-shadow: 0 6px 18px rgba(0, 0, 0, 0.5), 0 0 16px rgba(226, 150, 96, 0.22), inset 0 1px 0 rgba(238, 241, 246, 0.08);
+  opacity: 0; transform: translateY(-16px); transition: opacity 0.35s ease, transform 0.45s cubic-bezier(0.34, 1.56, 0.64, 1);
+}
+[data-clear-ui] .cu-msg.is-on { opacity: 1; transform: none; }
+[data-clear-ui] .cu-msg.is-gone { opacity: 0; transform: translateY(-10px); transition: opacity 0.4s ease, transform 0.4s ease; }
+[data-clear-ui] .cu-msg.is-aurelia { border-color: rgba(176, 196, 232, 0.4); background: linear-gradient(145deg, rgba(18, 18, 28, 0.88), rgba(8, 8, 13, 0.92));
+  box-shadow: 0 6px 18px rgba(0, 0, 0, 0.5), 0 0 16px rgba(158, 186, 240, 0.18), inset 0 1px 0 rgba(238, 241, 246, 0.08); }
+/* Hermes: his Wire portrait, dashed copper ring, the green "online" dot; Aurelia (no portrait on the Wire): her initial on a silver-blue medal */
+[data-clear-ui] .cu-av {
+  position: relative; flex: 0 0 auto; width: 32px; height: 32px; border-radius: 50%; display: grid; place-items: center;
+  font-family: 'Cinzel', serif; font-weight: 700; font-size: 0.9rem; color: transparent;
+  background: url('../../assets/cartographer_distant_light_elder.jpg') center 20% / cover; border: 1.5px dashed rgba(226, 150, 96, 0.7);
+  box-shadow: 0 0 0 2px rgba(10, 6, 8, 0.9), 0 0 10px rgba(226, 150, 96, 0.35);
+}
+[data-clear-ui] .cu-av::after { content: ''; position: absolute; right: -2px; bottom: -2px; width: 8px; height: 8px; border-radius: 50%;
+  background: #6fd08c; box-shadow: 0 0 0 2px #140c0e, 0 0 6px #6fd08c; }
+[data-clear-ui] .cu-msg.is-aurelia .cu-av { color: #e6ecfa; background: radial-gradient(circle at 35% 30%, #4a5878, #1b2033 70%);
+  border-color: rgba(201, 214, 240, 0.7); box-shadow: 0 0 0 2px rgba(10, 6, 8, 0.9), 0 0 10px rgba(158, 186, 240, 0.35); }
+[data-clear-ui] .cu-body { min-width: 0; flex: 1 1 auto; }
+[data-clear-ui] .cu-who { display: flex; gap: 8px; align-items: baseline; margin-bottom: 4px;
+  font-family: 'Cinzel', serif; font-size: 0.62rem; font-weight: 600; letter-spacing: 0.14em; text-transform: uppercase; color: #c9ced8; }
+[data-clear-ui] .cu-who::before { content: '◐ The Field Wire'; color: rgba(226, 150, 96, 0.9); }
+[data-clear-ui] .cu-who::after { content: 'now'; margin-left: auto; font-family: 'Inter', system-ui, sans-serif; letter-spacing: 0; text-transform: none; font-weight: 400; font-size: 0.68rem; color: rgba(201, 206, 216, 0.6); }
+[data-clear-ui] .cu-msg.is-aurelia .cu-who { color: #c9d6f0; }
+[data-clear-ui] .cu-text { font-family: 'Inter', system-ui, sans-serif; font-size: 0.92rem; line-height: 1.42; font-weight: 400; color: #f4ead8; }
+[data-clear-ui] .cu-dots { display: inline-flex; gap: 4px; padding: 5px 0; }
+[data-clear-ui] .cu-dots i { width: 6px; height: 6px; border-radius: 50%; background: rgba(226, 150, 96, 0.9); opacity: 0.4; animation: cu-dot 0.9s ease-in-out infinite; }
+[data-clear-ui] .cu-dots i:nth-child(2) { animation-delay: 0.15s; } [data-clear-ui] .cu-dots i:nth-child(3) { animation-delay: 0.3s; }
+@keyframes cu-dot { 50% { opacity: 1; transform: translateY(-3px); } }
+
+/* a hint: the same strip in gold — gold edge and inner rule, a gold seal with ✦, its own chime; it stays until she taps it */
+[data-clear-ui] .cu-msg.is-hint {
+  position: relative; flex-wrap: wrap; border: 1px solid rgba(245, 212, 138, 0.8);
+  background: linear-gradient(145deg, rgba(40, 27, 10, 0.94), rgba(14, 9, 5, 0.96));
+  box-shadow: 0 6px 18px rgba(0, 0, 0, 0.55), 0 0 22px rgba(245, 212, 138, 0.35), inset 3px 0 0 #e8c26a;
+  animation: cu-hint-glow 2.4s ease-in-out infinite;
+}
+[data-clear-ui] .cu-msg.is-hint .cu-av { background: radial-gradient(circle at 35% 30%, #fff1c4, #d4a853 60%, #8a6220); border: 1.5px solid #f5d48a; font-size: 0; }
+[data-clear-ui] .cu-msg.is-hint .cu-av::before { content: '✦'; font-size: 1rem; color: #3a2408; }
+[data-clear-ui] .cu-msg.is-hint .cu-av::after { display: none; }
+[data-clear-ui] .cu-msg.is-hint .cu-who { color: #f5d48a; }
+[data-clear-ui] .cu-msg.is-hint .cu-text { color: #fbeed0; }
+[data-clear-ui] .cu-msg.is-hint .cu-dots i { background: #f5d48a; }
+[data-clear-ui] .cu-got {
+  margin-left: auto; margin-top: 6px; padding: 4px 12px; border-radius: 999px; border: 1px solid rgba(245, 212, 138, 0.6); background: rgba(245, 212, 138, 0.14);
+  font-family: 'Cinzel', serif; font-size: 0.62rem; font-weight: 700; letter-spacing: 0.12em; color: #f5d48a; cursor: pointer;
+}
+@keyframes cu-hint-glow { 50% { box-shadow: 0 6px 18px rgba(0, 0, 0, 0.55), 0 0 34px rgba(245, 212, 138, 0.6), inset 3px 0 0 #e8c26a; } }
+/* the old small radio line and the note under the puzzle are not used in a clear game */
+[data-clear-ui] .game-radio, [data-clear-ui] .hint-ladder { display: none !important; }
+
+/* ---- the scene's notices (calm-panel.js): a small pill at the foot of the scene, one line, gone in a few seconds
+   (the Operator, 12-12, option A: the big centre notice covered the game) ---- */
+[data-clear-ui] .calm-toast {
+  top: auto !important; bottom: 14px !important; height: auto !important; max-width: min(80%, 560px); padding: 5px 14px 6px; border-radius: 18px; border-width: 1px;
+  font-family: 'Inter', system-ui, sans-serif; font-size: 0.95rem; line-height: 1.35; font-weight: 500; text-align: center;
+  background: rgba(16, 10, 6, 0.92); box-shadow: 0 4px 14px rgba(0, 0, 0, 0.5);
+}
+[data-clear-ui] .calm-toast.is-ok { border-color: #8fd18a; color: #e5f8e0; }
+[data-clear-ui] .calm-toast.is-error { border-color: #f08f74; color: #ffe1d7; }
+[data-clear-ui] .calm-toast.is-ok::before { content: '✓ '; color: #8fd18a; font-weight: 700; }
+[data-clear-ui] .calm-toast.is-error::before { content: '✗ '; color: #f08f74; font-weight: 700; }
+
+/* ---- the coach mark ---- */
+[data-clear-ui] .cu-coach { position: absolute; inset: 0; z-index: 45; pointer-events: none; opacity: 0; transition: opacity 0.35s ease; }
+[data-clear-ui] .cu-coach.is-on { opacity: 1; }
+[data-clear-ui] .cu-coach.is-hidden { opacity: 0; }
+[data-clear-ui] .cu-ring { position: absolute; border-radius: 14px; border: 3px solid #fde68a; box-shadow: 0 0 0 4px rgba(253, 230, 138, 0.25), 0 0 24px rgba(253, 230, 138, 0.8); animation: cu-ring 1.5s ease-in-out infinite; }
+@keyframes cu-ring { 50% { transform: scale(1.06); box-shadow: 0 0 0 8px rgba(253, 230, 138, 0.12), 0 0 34px rgba(253, 230, 138, 1); } }
+[data-clear-ui] .cu-tip {
+  position: absolute; max-width: 300px; padding: 10px 16px; border-radius: 12px; background: #fde68a; color: #2a1a08;
+  font-family: 'Cinzel', serif; font-size: 1.02rem; font-weight: 700; line-height: 1.25; letter-spacing: 0.02em; text-align: center;
+  box-shadow: 0 8px 24px rgba(0, 0, 0, 0.6); animation: cu-bob 1.5s ease-in-out infinite;
+}
+[data-clear-ui] .cu-tip::after { content: ''; position: absolute; width: 14px; height: 14px; background: #fde68a; transform: rotate(45deg); }
+[data-clear-ui] .cu-tip[data-side="top"]::after { left: calc(50% - 7px); bottom: -6px; }
+[data-clear-ui] .cu-tip[data-side="bottom"]::after { left: calc(50% - 7px); top: -6px; }
+[data-clear-ui] .cu-tip[data-side="left"]::after { top: calc(50% - 7px); right: -6px; }
+[data-clear-ui] .cu-tip[data-side="right"]::after { top: calc(50% - 7px); left: -6px; }
+@keyframes cu-bob { 50% { translate: 0 -4px; } }
+
+/* ---- Notes: the goal, now, the hints ---- */
+[data-clear-ui] .calm-notes > details.chasm3d-laws, [data-clear-ui] .calm-notes > .calm-notes-title, [data-clear-ui] .calm-notes > .calm-log, [data-clear-ui] .calm-notes > .calm-log-empty { display: none; }
+[data-clear-ui] .cu-notes { display: grid; gap: 12px; margin-top: 10px; }
+[data-clear-ui] .cu-n-block { padding: 12px 14px; border-radius: 12px; background: rgba(255, 240, 210, 0.05); border: 1px solid rgba(212, 168, 83, 0.35); }
+[data-clear-ui] .cu-n-block.is-now { border-color: rgba(253, 230, 138, 0.7); background: rgba(253, 230, 138, 0.08); }
+[data-clear-ui] .cu-n-h { font-family: 'Cinzel', serif; font-size: 0.78rem; font-weight: 700; letter-spacing: 0.12em; text-transform: uppercase; color: #d4a853; margin-bottom: 4px; }
+[data-clear-ui] .cu-notes p, [data-clear-ui] .cu-n-hints li { margin: 0; font-size: 1.08rem; line-height: 1.35; color: #f3e6cc; }
+[data-clear-ui] .cu-n-hints { margin: 0; padding-left: 1.2em; display: grid; gap: 6px; }
+[data-clear-ui] .cu-n-hints li::marker { color: #f5d48a; font-weight: 700; }
+[data-clear-ui] .cu-n-none { opacity: 0.65; font-style: italic; }
+[data-clear-ui] .calm-tab.cu-has-hints::after { content: '✦'; margin-left: 6px; color: #f5d48a; }
+
+/* ---- the visual How to play: a picture that moves, a title, one or two short lines ---- */
+[data-clear-ui] .chasm3d-howto-card.cu-guide { max-width: min(640px, 94%); padding: 22px 24px 18px; }
+[data-clear-ui] .cu-guide .chasm3d-howto-page h3 { font-size: 1.7rem; margin: 10px 0 6px; text-align: center; }
+[data-clear-ui] .cu-guide .chasm3d-howto-page p { font-size: 1.22rem; line-height: 1.4; text-align: center; margin: 0 auto; max-width: 30em; }
+[data-clear-ui] .cu-art { display: block; width: 100%; max-height: 42vh; aspect-ratio: 16 / 9; margin: 0 auto; border-radius: 14px; background: radial-gradient(ellipse at 50% 40%, #2c1c10, #120a06 75%); border: 1px solid rgba(212, 168, 83, 0.4); }
+[data-clear-ui] .cu-guide .cu-key { display: inline-block; padding: 1px 9px; border-radius: 7px; border: 1.5px solid #d4a853; font-family: 'Cinzel', serif; font-size: 0.95rem; font-weight: 700; color: #fde68a; }
+
+@media (max-width: 760px) {
+  /* 12-12: on a phone the strip leaves the two top corners free (Skip, «Look from above», the Ledger live there), stays
+     narrow and short, and lets a tap fall through to the scene; a hint keeps its «Got it» */
+  [data-clear-ui] .cu-wire { width: auto; left: 76px; right: 76px; top: 6px; transform: none; }
+  [data-clear-ui] .cu-msg { pointer-events: none; padding: 6px 10px 7px 7px; gap: 7px; border-radius: 11px; }
+  [data-clear-ui] .cu-msg.is-hint { pointer-events: auto; }
+  [data-clear-ui] .cu-av { width: 22px; height: 22px; }
+  [data-clear-ui] .cu-who { font-size: 0.56rem; margin-bottom: 2px; }
+  [data-clear-ui] .cu-text { font-size: 0.8rem; line-height: 1.32; display: -webkit-box; -webkit-line-clamp: 3; -webkit-box-orient: vertical; overflow: hidden; }
+  [data-clear-ui] .cu-who::before { content: '◐'; }   /* a phone has no room for the whole label */
+  [data-clear-ui] .calm-toast { font-size: 0.88rem; bottom: 10px !important; }
+}
+@media (max-height: 520px) and (orientation: landscape) {   /* a phone on its side: the same narrow strip */
+  [data-clear-ui] .cu-wire { width: min(420px, 46%); top: 6px; }
+  [data-clear-ui] .cu-msg { pointer-events: none; padding: 6px 10px 7px 7px; }
+  [data-clear-ui] .cu-msg.is-hint { pointer-events: auto; }
+  [data-clear-ui] .cu-text { font-size: 0.8rem; display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden; }
+}
+/* a film in the stage: the Wire steps out of the picture */
+[data-clear-ui] .chasm3d-stage.is-cine > .cu-wire { opacity: 0; visibility: hidden; }
+@media (prefers-reduced-motion: reduce) {
+  [data-clear-ui] .cu-msg, [data-clear-ui] .cu-msg.is-gone { transition: opacity 0.2s ease; transform: none; }
+  [data-clear-ui] .cu-ring, [data-clear-ui] .cu-tip, [data-clear-ui] .cu-msg.is-hint, [data-clear-ui] .cu-dots i { animation: none; }
+}

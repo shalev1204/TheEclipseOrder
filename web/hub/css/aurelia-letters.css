@@ -1,0 +1,152 @@
+    /* Aurelia's Letters in Chronicles (hub/js/aurelia-letters.js, docs/IDEAS_BACKLOG.md #12): parchment, a lapis and gold initial, a wax seal */
+    .aurelia-letters { margin-top: 40px; }
+    .aurelia-letters[hidden] { display: none; }
+    .letters-head { text-align: center; margin-bottom: 20px; }
+    .letters-head-title { margin: 6px 0 4px; font-family: 'Cinzel', serif; font-size: 1.5rem; letter-spacing: 0.05em; color: #fde68a; }
+    .letters-head-desc, .letters-wait { margin: 0; font-family: 'EB Garamond', Georgia, serif; font-size: 1rem; color: #c9b48a; }
+    .letters-wait { text-align: center; font-style: italic; padding: 14px 0 0; }
+    .letters-wait[hidden] { display: none; }
+    /* (14-12, Chronicles in tabs) sealed letters sit side by side like envelopes on a desk; an opened one takes the row */
+    .letters-list { display: flex; flex-wrap: wrap; justify-content: center; gap: 18px; max-width: 860px; margin: 0 auto; }
+    .letters-list > .aurelia-letter { flex: 1 1 100%; }
+    .letters-list > .aurelia-letter.is-sealed { flex: 0 1 250px; }
+    .aurelia-letter {
+      display: grid;
+      grid-template-columns: 120px 1fr;
+      gap: 22px;
+      padding: 24px 26px;
+      border-radius: 7px;
+      border: 1px solid rgba(138, 93, 29, 0.65);
+      background:
+        repeating-linear-gradient(0deg, rgba(120, 82, 32, 0.025) 0 1px, transparent 1px 5px),
+        radial-gradient(ellipse at 30% 20%, #f6e9c8 0%, #ead5a8 62%, #d8bb82 100%);
+      box-shadow: inset 0 0 0 6px rgba(244, 230, 196, 0.32), inset 0 0 0 7px rgba(138, 93, 29, 0.22), inset 0 0 42px rgba(120, 80, 30, 0.26), 0 10px 26px rgba(0, 0, 0, 0.42);
+      color: #3a2410;
+      font-family: 'EB Garamond', Georgia, serif;
+      outline: none;
+    }
+    .aurelia-letter:focus-visible { box-shadow: 0 0 0 2px #d4a853, inset 0 0 40px rgba(120, 80, 30, 0.25); }
+    .letter-sketch svg { display: block; width: 100%; height: auto; }
+    .letter-sketch svg g[stroke="#e3b95c"], .letter-sketch svg path[fill="#e3b95c"] { filter: drop-shadow(0 0 0.5px #6b4515); }
+    .letter-date { font-family: 'Cinzel', serif; font-size: 0.72rem; letter-spacing: 0.12em; text-transform: uppercase; color: #8a5d1d; }
+    .letter-salutation { margin: 10px 0 6px; font-style: italic; font-size: 1.12rem; }
+    .letter-text { margin: 0 0 10px; font-size: 1.08rem; line-height: 1.55; font-style: italic; }
+    .letter-initial {
+      float: left;
+      margin: 4px 8px 0 0;
+      padding: 2px 9px;
+      border-radius: 4px;
+      background: linear-gradient(135deg, #1f3c8a, #142a66);
+      border: 2px solid #c99a3b;
+      font-family: 'Cinzel Decorative', 'Cinzel', serif;
+      font-style: normal;
+      font-size: 2.3rem;
+      line-height: 1.15;
+      color: #f7dc8c;
+      text-shadow: 0 0 3px rgba(247, 220, 140, 0.6);
+    }
+    .letter-sr { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
+    .letter-signature { margin: 4px 0 0; text-align: right; font-style: italic; font-size: 1.3rem; }
+
+    /* sealed: the folded letter with her wax seal (an A); breaking it splits the wax */
+    .aurelia-letter.is-sealed { display: block; padding: 0; }
+    .letter-envelope {
+      display: flex; flex-direction: column; align-items: center; gap: 10px;
+      width: 100%; padding: 26px 16px; border: 0; border-radius: 6px;
+      /* the flap of the envelope, folded down to the seal */
+      background:
+        linear-gradient(to top right, transparent calc(50% - 1px), rgba(138, 93, 29, 0.34) 50%, transparent calc(50% + 1px)) left top / 50% 58% no-repeat,
+        linear-gradient(to top left, transparent calc(50% - 1px), rgba(138, 93, 29, 0.34) 50%, transparent calc(50% + 1px)) right top / 50% 58% no-repeat;
+      font-family: 'Cinzel', serif; color: #5a3d12; cursor: pointer;
+    }
+    .letter-envelope:focus-visible { outline: 2px solid #8a5d1d; outline-offset: -6px; }
+    .letter-envelope-num { font-size: 0.9rem; letter-spacing: 0.14em; text-transform: uppercase; }
+    .letter-envelope-hint { font-family: 'EB Garamond', Georgia, serif; font-style: italic; font-size: 0.95rem; color: #6b4515; }
+    .letter-seal { position: relative; display: block; width: 64px; height: 64px; }
+    .letter-seal-half {
+      position: absolute; inset: 0; border-radius: 50%;
+      background: radial-gradient(circle at 34% 28%, #cb3e2e, #821810 68%, #540d08 100%);
+      box-shadow: 0 4px 8px rgba(0, 0, 0, 0.45), inset 0 2px 4px rgba(255, 200, 175, 0.25), inset 0 0 7px rgba(0, 0, 0, 0.45);
+      font-family: 'Cinzel Decorative', 'Cinzel', serif; font-size: 1.8rem; line-height: 64px; text-align: center; color: rgba(255, 215, 190, 0.85);
+      transition: transform 0.7s ease, opacity 0.7s ease;
+    }
+    .letter-seal-half.is-left { clip-path: polygon(0 0, 54% 0, 44% 100%, 0 100%); }
+    .letter-seal-half.is-right { clip-path: polygon(54% 0, 100% 0, 100% 100%, 44% 100%); }
+    .aurelia-letter.is-breaking .letter-seal-half.is-left { transform: translate(-10px, 6px) rotate(-14deg); opacity: 0; }
+    .aurelia-letter.is-breaking .letter-seal-half.is-right { transform: translate(10px, 6px) rotate(14deg); opacity: 0; }
+    @media (prefers-reduced-motion: reduce) {
+      .letter-seal-half { transition: none; }
+    }
+    @media (max-width: 640px) {
+      .aurelia-letter { grid-template-columns: 1fr; gap: 10px; padding: 16px; }
+      .letters-list { gap: 12px; }
+      .letters-list > .aurelia-letter.is-sealed { flex: 1 1 140px; }
+      .letters-list .letter-envelope { padding: 20px 10px; }
+      .letter-sketch { width: 96px; margin: 0 auto; }
+    }
+
+    /* (14-12) On the Field Wire: the sealed card in the chat and the letter in an overlay (hub/js/aurelia-letters.js) */
+    .wire-letter-card { align-self: center; }
+    .wire-letter-btn {
+      display: flex; align-items: center; gap: 12px;
+      padding: 8px 16px 8px 10px; cursor: pointer;
+      color: #3a2410; text-align: left;
+      background: radial-gradient(ellipse at 30% 20%, #f6e9c8 0%, #ead5a8 62%, #d8bb82 100%);
+      border: 1px solid rgba(138, 93, 29, 0.75); border-radius: 8px;
+      box-shadow: inset 0 0 18px rgba(120, 80, 30, 0.25), 0 4px 14px rgba(0, 0, 0, 0.5);
+      transition: transform 0.15s ease, box-shadow 0.15s ease;
+    }
+    .wire-letter-btn:hover { transform: translateY(-1px); box-shadow: inset 0 0 18px rgba(120, 80, 30, 0.25), 0 6px 18px rgba(0, 0, 0, 0.55), 0 0 16px rgba(203, 62, 46, 0.35); }
+    .wire-letter-btn:focus-visible { outline: 2px solid #d4a853; outline-offset: 2px; }
+    .wlb-seal {
+      flex: none; display: block; width: 44px; height: 44px; border-radius: 50%;
+      background: radial-gradient(circle at 34% 28%, #cb3e2e, #821810 68%, #540d08 100%);
+      box-shadow: 0 3px 6px rgba(0, 0, 0, 0.45), inset 0 2px 4px rgba(255, 200, 175, 0.25), inset 0 0 6px rgba(0, 0, 0, 0.45);
+      font-size: 1.45rem; line-height: 44px; text-align: center; color: rgba(255, 215, 190, 0.9);
+    }
+    .wire-letter-btn:not(.is-open) .wlb-seal { animation: wlbGlow 2.6s ease-in-out infinite; }
+    .wire-letter-btn.is-open .wlb-seal { opacity: 0.55; }
+    @keyframes wlbGlow { 0%, 100% { box-shadow: 0 3px 6px rgba(0, 0, 0, 0.45), 0 0 0 rgba(203, 62, 46, 0); } 50% { box-shadow: 0 3px 6px rgba(0, 0, 0, 0.45), 0 0 14px rgba(203, 62, 46, 0.75); } }
+    .wlb-text { display: flex; flex-direction: column; }
+    .wlb-kicker { font: 600 0.58rem 'Cinzel', serif; letter-spacing: 0.22em; color: #8a5d1d; }
+    .wlb-name { font: 700 0.95rem 'Cinzel', serif; letter-spacing: 0.04em; color: #3a2410; }
+    .wlb-open { margin-left: 6px; font: italic 0.95rem 'EB Garamond', Georgia, serif; color: #821810; white-space: nowrap; }
+
+    .letter-overlay {
+      position: fixed; inset: 0; z-index: 12000;
+      display: flex; align-items: center; justify-content: center; padding: 18px;
+      background: rgba(8, 4, 10, 0.78); backdrop-filter: blur(3px);
+      animation: letterOvIn 0.3s ease;
+    }
+    @keyframes letterOvIn { from { opacity: 0; } to { opacity: 1; } }
+    .letter-overlay-panel {
+      position: relative; width: min(720px, 100%); max-height: calc(100vh - 36px); max-height: calc(100dvh - 36px);
+      display: flex; flex-direction: column; gap: 12px; padding: 18px 18px 16px;
+      background: linear-gradient(180deg, rgba(46, 24, 16, 0.98), rgba(24, 12, 10, 0.99));
+      border: 1px solid rgba(214, 178, 108, 0.6); border-radius: 10px; box-shadow: 0 20px 60px rgba(0, 0, 0, 0.7);
+    }
+    .letter-overlay-head { display: flex; flex-direction: column; align-items: center; gap: 2px; padding: 0 36px; text-align: center; }
+    .letter-overlay-kicker { font: 600 0.66rem 'Cinzel', serif; letter-spacing: 0.24em; text-transform: uppercase; color: #b9a47a; }
+    .letter-overlay-when { font: 700 1.15rem 'Cinzel', serif; letter-spacing: 0.05em; color: #fde68a; }
+    .letter-overlay-slot { overflow-y: auto; overscroll-behavior: contain; border-radius: 7px; }
+    .letter-overlay:not(.is-open) .letter-overlay-slot .aurelia-letter { max-width: 320px; margin: 0 auto; }
+    .letter-overlay-close {
+      position: absolute; top: 10px; right: 10px; width: 36px; height: 36px; border-radius: 50%;
+      border: 1px solid rgba(214, 178, 108, 0.6); background: rgba(0, 0, 0, 0.35); color: #f3e2bd; font-size: 1rem; cursor: pointer;
+    }
+    .letter-overlay-done {
+      align-self: center; padding: 8px 20px; border-radius: 6px; cursor: pointer;
+      border: 1px solid rgba(214, 178, 108, 0.7); background: rgba(76, 56, 34, 0.9); color: #fde68a;
+      font: 600 0.8rem 'Cinzel', serif; letter-spacing: 0.12em;
+    }
+    .letter-overlay-close:focus-visible, .letter-overlay-done:focus-visible { outline: 2px solid #d4a853; outline-offset: 2px; }
+    @media (max-width: 640px) {
+      .letter-overlay { padding: 8px; }
+      .letter-overlay-panel { padding: 14px 10px 12px; max-height: calc(100vh - 16px); max-height: calc(100dvh - 16px); }
+      .wire-letter-btn { gap: 10px; padding: 7px 12px 7px 8px; }
+      .wlb-open { display: none; }
+    }
+    @media (prefers-reduced-motion: reduce) {
+      .letter-overlay { animation: none; }
+      .wire-letter-btn:not(.is-open) .wlb-seal { animation: none; }
+    }

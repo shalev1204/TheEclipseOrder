@@ -1,0 +1,136 @@
+/* Station 22 · the gallery in 3D (the shared look lives in s10-chasm-walk.css; the plan and the bells in s22-whispering-gallery.css) */
+#modal-whispering-gallery [hidden] { display: none !important; }
+#modal-whispering-gallery .chasm3d-hud { z-index: 3; }
+#modal-whispering-gallery .chasm3d-fade { background: #020103; }
+#modal-whispering-gallery .chasm3d-canvas { cursor: pointer; touch-action: none; }
+
+/* the little plan in the corner of the hall: the same axes as the page, and where Hermes stands */
+#modal-whispering-gallery .gallery3d-map {
+  position: absolute; right: 12px; top: 12px; width: min(24%, 220px);
+  pointer-events: auto; line-height: 0;
+  background: rgba(10, 7, 9, 0.72); border: 1px solid rgba(201, 154, 59, 0.45); border-radius: 12px;
+  box-shadow: 0 6px 18px rgba(0, 0, 0, 0.5); overflow: hidden; transition: opacity 0.4s ease;
+}
+#modal-whispering-gallery .gallery3d-map .gallery-plan { width: 100%; height: auto; }
+#modal-whispering-gallery .gallery-label { font-size: 34px; }
+/* without WebGL the plan is the whole hall again */
+#modal-whispering-gallery .chasm3d-stage.is-flat .gallery3d-map { left: 50%; right: auto; top: 50%; width: min(92%, 640px); transform: translate(-50%, -50%); background: #0a0709; }
+
+/* the panel */
+#modal-whispering-gallery .gallery-where { margin-top: 0; font-size: 0.84rem; color: #e8dcc0; }
+#modal-whispering-gallery .gallery-heard { margin: 0; }
+#modal-whispering-gallery .gallery-heard:empty { display: none; }
+#modal-whispering-gallery .gallery-sound { margin: 0 0 6px; }
+#modal-whispering-gallery .gallery-actions { margin-top: 0; }
+#modal-whispering-gallery .gallery-listen { font-weight: 600; color: #fde68a; border-color: rgba(253, 230, 138, 0.55); }
+#modal-whispering-gallery .gallery-bells-card { display: flex; flex-direction: column; gap: 8px; padding: 10px 12px; border: 1px solid rgba(201, 154, 59, 0.4); border-radius: 12px; background: rgba(20, 8, 16, 0.55); }
+#modal-whispering-gallery .gallery-bells-title { font-family: 'Cinzel', serif; font-size: 0.9rem; color: #f7dc8c; }
+#modal-whispering-gallery .gallery-bells-card .gallery-lead { margin: 0; font-size: 0.84rem; line-height: 1.45; }
+#modal-whispering-gallery .gallery-bells { margin: 0; }
+#modal-whispering-gallery .gallery-played { margin: 0; }
+#modal-whispering-gallery .monolith-feedback { min-height: 1.2em; font-size: 0.88rem; color: #d6c3a0; }
+#modal-whispering-gallery .monolith-feedback:empty { min-height: 0; }
+#modal-whispering-gallery .monolith-feedback.is-ok { color: #bbf7d0; }
+#modal-whispering-gallery .monolith-feedback.is-error { color: #fecaca; }
+#modal-whispering-gallery .masks-fragment-row { grid-template-columns: 96px minmax(0, 1fr); }
+#modal-whispering-gallery .masks-fragment { width: 96px; height: 96px; }
+#modal-whispering-gallery .gallery-letter-note { margin: 4px 0 8px; font-size: 0.86rem; font-style: italic; color: #f3e2b8; }
+
+/* the listening horn: the hand on it, the chip that listens where it rests, and the ghost hand that slides it the first time */
+#modal-whispering-gallery .chasm3d-canvas.is-grab { cursor: grab; }
+#modal-whispering-gallery .chasm3d-canvas.is-held { cursor: grabbing; }
+#modal-whispering-gallery .gallery3d-listen {
+  position: absolute; left: 0; top: 0; z-index: 2; pointer-events: auto;
+  min-width: 132px; min-height: 44px; padding: 0 16px; border-radius: 22px; white-space: nowrap;
+  border: 1px solid rgba(253, 230, 138, 0.75); background: rgba(22, 13, 7, 0.9); color: #fde68a;
+  font-family: 'Cinzel', serif; font-size: 0.8rem; font-weight: 600; letter-spacing: 0.04em; line-height: 1; cursor: pointer;
+  box-shadow: 0 6px 18px rgba(0, 0, 0, 0.55), 0 0 14px rgba(253, 230, 138, 0.18);
+  animation: gallery-chip-in 0.28s ease both;
+}
+#modal-whispering-gallery .gallery3d-listen:hover { background: rgba(60, 38, 14, 0.95); }
+#modal-whispering-gallery .gallery3d-listen:focus-visible { outline: 3px solid #fde68a; outline-offset: 2px; }
+@keyframes gallery-chip-in { from { opacity: 0; } to { opacity: 1; } }
+#modal-whispering-gallery .gallery3d-ghost { --press: 0; position: absolute; left: 0; top: 0; width: 0; height: 0; z-index: 2; pointer-events: none; will-change: transform, opacity; }
+#modal-whispering-gallery .gallery3d-ghost svg {
+  position: absolute; left: -21px; top: -5px; width: 44px; height: auto; overflow: visible;
+  fill: rgba(255, 248, 230, 0.94); stroke: #2a1a0c; stroke-width: 1.6; stroke-linejoin: round;
+  filter: drop-shadow(0 0 7px rgba(253, 230, 138, 0.75)) drop-shadow(0 3px 5px rgba(0, 0, 0, 0.6));
+  transform-origin: 21px 5px; transform: scale(calc(1.1 - 0.12 * var(--press)));
+}
+#modal-whispering-gallery .gallery3d-ghost i {
+  position: absolute; left: -19px; top: -19px; width: 38px; height: 38px; border-radius: 50%; box-sizing: border-box;
+  border: 2px solid rgba(253, 230, 138, 0.95); background: rgba(253, 230, 138, 0.16);
+  opacity: var(--press); transform: scale(calc(1.5 - 0.5 * var(--press)));
+}
+#modal-whispering-gallery .gallery3d-ghost b {
+  position: absolute; left: 0; top: 56px; transform: translateX(-50%); white-space: nowrap;
+  padding: 4px 10px; border-radius: 10px; background: rgba(10, 7, 9, 0.8); border: 1px solid rgba(201, 154, 59, 0.45);
+  color: #fde68a; font-family: 'Cinzel', serif; font-size: 0.74rem; font-weight: 600; letter-spacing: 0.04em; line-height: 1.2;
+}
+#modal-whispering-gallery .chasm3d-stage.is-flat .gallery3d-listen, #modal-whispering-gallery .chasm3d-stage.is-flat .gallery3d-ghost { display: none; }
+
+/* the whisper made visible (s22-whispering-gallery.js wordsFx): words off the far walls drifting to the horn, pale far off,
+   gold and whole on the pin; and the number of each bell, rising over it as it rings (bellNumFx) */
+#modal-whispering-gallery .gallery3d-words, #modal-whispering-gallery .gallery3d-bellnums { position: absolute; inset: 0; overflow: hidden; pointer-events: none; z-index: 1; }
+#modal-whispering-gallery .gallery3d-word {
+  position: absolute; left: 0; top: 0; white-space: nowrap; will-change: transform, opacity; opacity: 0;
+  font-family: 'EB Garamond', Georgia, serif; font-style: italic; font-size: 1.05rem; letter-spacing: 0.06em;
+  color: #c8dcf0; text-shadow: 0 0 8px rgba(156, 200, 230, 0.7), 0 1px 2px rgba(0, 0, 0, 0.9);
+}
+#modal-whispering-gallery .gallery3d-word.is-clear { color: #fde68a; font-weight: 600; text-shadow: 0 0 10px rgba(253, 230, 138, 0.8), 0 1px 2px rgba(0, 0, 0, 0.9); }
+#modal-whispering-gallery .gallery3d-bellnums b {
+  position: absolute; left: 0; top: 0; opacity: 0; will-change: transform, opacity;
+  min-width: 26px; height: 26px; padding: 0 6px; border-radius: 13px; box-sizing: border-box; text-align: center;
+  font-family: 'Cinzel', serif; font-size: 0.86rem; font-weight: 700; line-height: 24px; color: #2a1a0c;
+  background: #fde68a; border: 1px solid #fff4cf; box-shadow: 0 0 14px rgba(253, 230, 138, 0.85), 0 2px 6px rgba(0, 0, 0, 0.6);
+}
+@media (max-width: 600px) { #modal-whispering-gallery .gallery3d-word { font-size: 0.92rem; } }
+
+/* the bells at the foot of the window on a narrow screen, under the frame she rings them in (s22-whispering-gallery.js bellDockSync) */
+#modal-whispering-gallery .gallery-bell-dock {
+  position: relative; z-index: 4; flex: none; display: flex; flex-direction: column; align-items: center; gap: 4px;
+  padding: 8px 10px calc(6px + env(safe-area-inset-bottom, 0px));
+  background: linear-gradient(180deg, rgba(42, 10, 22, 0.96), rgba(24, 6, 12, 0.98)); border-top: 1.5px solid rgba(201, 154, 59, 0.5);
+  box-shadow: 0 -8px 22px rgba(0, 0, 0, 0.45); animation: gallery-dock-in 0.45s ease both;
+}
+/* with the bells docked at the foot, the scene gives up a little height so the Now / Notes tabs sit whole above them */
+#modal-whispering-gallery .chasm3d-window:has(.gallery-bell-dock:not([hidden])) .chasm3d-stage { height: 50vh; min-height: 260px; }
+#modal-whispering-gallery .gallery-bell-dock .gallery-bells { width: 100%; max-width: 420px; margin: 0; justify-content: space-between; flex-wrap: nowrap; }
+#modal-whispering-gallery .gallery-bell-dock .gallery-bell { min-height: 52px; min-width: 52px; }
+#modal-whispering-gallery .gallery-bell-dock .gallery-played { margin: 0; }
+#modal-whispering-gallery .gallery-bell-dock .gallery-heard-tune { gap: 8px; }
+#modal-whispering-gallery .gallery-bell-dock .gallery-heard-note { width: 21px; height: 21px; font-size: 0.74rem; }
+#modal-whispering-gallery .chasm3d-window:has(.chasm3d-stage.is-cine, #gallery3d-howto:not([hidden]), .chasm3d-reward.is-on) .gallery-bell-dock { display: none; }
+@keyframes gallery-dock-in { from { transform: translateY(100%); opacity: 0; } to { transform: none; opacity: 1; } }
+@media (prefers-reduced-motion: reduce) { #modal-whispering-gallery .gallery-bell-dock { animation: none; } }
+
+@media (max-width: 760px) {
+  #modal-whispering-gallery .gallery3d-map { width: 34%; right: 8px; top: 8px; }
+}
+/* on a phone Hermes's radio line sits low on the scene, just under the door where the horn starts: the ghost hand's words
+   go above the fingertip there, so the line never covers them */
+@media (max-width: 600px) {
+  #modal-whispering-gallery .gallery3d-ghost b { top: -44px; }
+  /* the message of the moment sits top left, beside the little plan in the corner rather than over it */
+  #modal-whispering-gallery .calm-toast { left: 8px; max-width: calc(66% - 18px); transform: translateY(8px); }
+  #modal-whispering-gallery .calm-toast.is-on { transform: none; }
+}
+@media (prefers-reduced-motion: reduce) {
+  #modal-whispering-gallery .gallery3d-map { transition: none; }
+  #modal-whispering-gallery .gallery3d-listen { animation: none; }
+}
+
+/* 7-12-2026 · the frame and the echo docked at the foot on a narrow screen: six places in a row (five hooks and the dust), the
+   latches above, the buttons below */
+#modal-whispering-gallery .gallery-bell-dock .gallery-bell { width: 50px; min-width: 46px; padding: 4px 2px; }
+#modal-whispering-gallery .gallery-bell-dock .gallery-bell.is-floor { margin-left: 4px; }
+#modal-whispering-gallery .gallery-bell-dock .gallery-actions { justify-content: center; gap: 6px; }
+#modal-whispering-gallery .gallery-bell-dock .gallery-actions .chasm3d-btn { min-height: 44px; padding: 6px 12px; font-size: 0.8rem; }
+#modal-whispering-gallery .gallery-bell-dock .gallery-latches { gap: 8px; }
+/* a phone on its side: the bells and their buttons in one low row, so the hall keeps the height */
+@media (orientation: landscape) and (max-height: 500px) {
+  #modal-whispering-gallery .gallery-bell-dock { flex-direction: row; flex-wrap: wrap; justify-content: center; align-items: center; gap: 4px 10px; }
+  #modal-whispering-gallery .gallery-bell-dock .gallery-bells { width: auto; gap: 4px; }
+  #modal-whispering-gallery .gallery-bell-dock .gallery-bell { min-height: 46px; width: 46px; min-width: 44px; padding: 2px; }
+  #modal-whispering-gallery .gallery-bell-dock .gallery-bell svg { width: calc(6px + 24px * var(--size)); }
+}

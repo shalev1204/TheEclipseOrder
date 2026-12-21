@@ -1,0 +1,258 @@
+/* Station 21 · the dark room in 3D (the shared look lives in s10-chasm-walk.css; the city and the ring in s21-camera-obscura.css) */
+#modal-camera-obscura [hidden] { display: none !important; }
+#modal-camera-obscura .chasm3d-hud { z-index: 3; }
+#modal-camera-obscura .chasm3d-fade { background: #020103; }
+
+/* the city is light falling on plaster: it is laid exactly over the picture on the 3D wall, and adds to it */
+#modal-camera-obscura .camera3d-picture {
+  position: absolute; left: 10%; top: 12%; width: 80%; aspect-ratio: 2 / 1;
+  pointer-events: auto; mix-blend-mode: screen; line-height: 0; transition: opacity 0.5s ease;
+}
+#modal-camera-obscura .camera3d-picture.is-away { opacity: 0; pointer-events: none; }
+#modal-camera-obscura .camera3d-picture .camera-city { width: 100%; height: 100%; }
+#modal-camera-obscura .camera-wall-bg, #modal-camera-obscura .camera-sky { fill: transparent; }
+#modal-camera-obscura .camera-wall-edge { stroke: none; }
+#modal-camera-obscura .camera-line { stroke: #fff1cc; }
+#modal-camera-obscura .camera3d-picture.is-tremble { animation: camera3d-tremble 1.4s ease-out both; }
+@keyframes camera3d-tremble {
+  0%, 100% { transform: none; }
+  10% { transform: translate(3px, -1px); } 22% { transform: translate(-3px, 2px); } 34% { transform: translate(2px, 1px); }
+  48% { transform: translate(-2px, -1px); } 62% { transform: translate(1px, 1px); } 80% { transform: translate(-1px, 0); }
+}
+/* without WebGL the picture keeps its own dark wall */
+#modal-camera-obscura .chasm3d-stage.is-flat .camera3d-picture { mix-blend-mode: normal; background: #070506; border: 1px solid rgba(201, 154, 59, 0.45); border-radius: 10px; top: 50%; transform: translateY(-50%); }
+
+/* the panel */
+#modal-camera-obscura .monolith-feedback { min-height: 1.2em; font-size: 0.88rem; color: #d6c3a0; }
+#modal-camera-obscura .monolith-feedback.is-ok { color: #bbf7d0; }
+#modal-camera-obscura .monolith-feedback.is-error { color: #fecaca; }
+#modal-camera-obscura .camera-controls { margin-top: 0; }
+#modal-camera-obscura .camera-changes { margin-top: 0; }
+#modal-camera-obscura .masks-fragment-row { grid-template-columns: 96px minmax(0, 1fr); }
+#modal-camera-obscura .masks-fragment { width: 96px; height: 96px; }
+
+@media (prefers-reduced-motion: reduce) {
+  #modal-camera-obscura .camera3d-picture { transition: none; }
+  #modal-camera-obscura .camera3d-picture.is-tremble { animation: none; }
+}
+
+/* ---- The signature gesture: the brass lens at the foot of the wall, turned by hand (s21-camera-obscura.js, buildLens) ---- */
+/* the light it throws: a fan from the glass to the corners of the picture, brighter while the ring moves */
+#modal-camera-obscura .camera3d-beam {
+  position: absolute; inset: 0; width: 100%; height: 100%; pointer-events: none; mix-blend-mode: screen;
+  filter: blur(1.4px); transition: opacity 0.5s ease;
+}
+#modal-camera-obscura .camera3d-beam.is-lite { filter: none; }
+#modal-camera-obscura .camera3d-beam.is-away { opacity: 0; }
+.camera-beam-rest { opacity: 0.75; transition: opacity 0.9s ease; }
+.camera-beam-over { opacity: 0; transition: opacity 0.9s ease; }
+.camera3d-beam.is-turning .camera-beam-rest { opacity: 1; transition-duration: 0.12s; }
+.camera3d-beam.is-turning .camera-beam-over { opacity: 0.6; transition-duration: 0.12s; }
+#modal-camera-obscura .camera3d-lens {
+  position: absolute; left: 50%; top: 80%; width: 150px; height: 150px; transform: translate(-50%, -50%); border-radius: 50%;
+  pointer-events: auto; touch-action: none; cursor: grab; user-select: none; -webkit-user-select: none; -webkit-tap-highlight-color: transparent;
+  transition: opacity 0.5s ease, top 0.25s ease, width 0.25s ease, height 0.25s ease;
+}
+#modal-camera-obscura .camera3d-lens.is-away { opacity: 0; pointer-events: none; }
+#modal-camera-obscura .camera3d-lens.is-grabbed { cursor: grabbing; }
+#modal-camera-obscura .camera3d-lens svg {
+  display: block; width: 100%; height: 100%; overflow: visible;
+  filter: drop-shadow(0 5px 9px rgba(0, 0, 0, 0.65)); transition: transform 0.18s ease, filter 0.3s ease;
+}
+#modal-camera-obscura .camera3d-lens:hover svg { filter: drop-shadow(0 5px 9px rgba(0, 0, 0, 0.65)) brightness(1.1); }
+#modal-camera-obscura .camera3d-lens.is-grabbed svg { transform: scale(1.045); filter: drop-shadow(0 8px 14px rgba(0, 0, 0, 0.7)) brightness(1.14); }
+#modal-camera-obscura .camera3d-lens.is-sharp svg { filter: drop-shadow(0 5px 9px rgba(0, 0, 0, 0.65)) drop-shadow(0 0 10px rgba(255, 232, 190, 0.35)); }
+.camera-lens-collar { fill: #1a1108; stroke: #7a5a22; stroke-width: 2.5; }
+.camera-lens-screw { fill: #8a6424; stroke: #2a1a08; stroke-width: 0.8; }
+.camera-lens-body { stroke: #3b2a17; stroke-width: 1.5; }
+.camera-lens-knurl { fill: none; stroke: rgba(34, 20, 4, 0.55); stroke-width: 11; stroke-dasharray: 2.2 3.804; }
+.camera-lens-tick { stroke: rgba(40, 24, 6, 0.8); stroke-width: 1.6; stroke-linecap: round; }
+.camera-lens-arrow { fill: #3b2a17; opacity: 0.85; }
+.camera-lens-stud { fill: #fde68a; stroke: #3b2a17; stroke-width: 1.6; }
+.camera-lens-glint { fill: #fff; opacity: 0.42; pointer-events: none; }
+.camera-lens-sheen { fill: none; stroke: #fff6d8; stroke-width: 11; stroke-linecap: round; opacity: 0.3; }
+.camera-lens-dark { fill: none; stroke: #140a02; stroke-width: 11; stroke-linecap: round; opacity: 0.32; }
+.camera-lens-groove { stroke: rgba(40, 24, 6, 0.65); stroke-width: 1.2; }
+circle.camera-lens-groove:not([fill]) { fill: none; }
+.camera-lens-glass { stroke: #3b2a17; stroke-width: 1.2; }
+.camera-lens-dim { fill: #140c06; opacity: 0.6; transition: opacity 0.2s ease; }
+.camera-lens-index { fill: #fde68a; stroke: #3b2a17; stroke-width: 1.2; stroke-linejoin: round; transform-box: fill-box; transform-origin: 50% 100%; transition: filter 0.25s ease; }
+.camera3d-lens.is-seated .camera-lens-index, .camera3d-lens.is-seated .camera-lens-stud { filter: drop-shadow(0 0 4px #fff3c4); }
+.camera3d-lens.is-click .camera-lens-index { animation: camera3d-lens-click 0.34s ease-out; }
+@keyframes camera3d-lens-click { 0% { transform: scale(1.5); } 100% { transform: none; } }
+/* the lesson: an arrow of light round the ring, and once, a fingertip that carries the stud to the mark */
+.camera-lens-teach { opacity: 0; transition: opacity 0.6s ease; pointer-events: none; }
+.camera3d-lens.is-teach .camera-lens-teach { opacity: 1; animation: camera3d-lens-way 2.6s ease-in-out 3.8s infinite; }
+.camera-lens-way { fill: none; stroke: #fff0c8; stroke-width: 3.2; stroke-linecap: round; stroke-dasharray: 1 9; filter: drop-shadow(0 0 3px rgba(255, 236, 190, 0.9)); }
+.camera-lens-wayhead { fill: #fff0c8; filter: drop-shadow(0 0 3px rgba(255, 236, 190, 0.9)); }
+@keyframes camera3d-lens-way { 0%, 100% { opacity: 1; } 50% { opacity: 0.45; } }
+.camera-lens-finger { opacity: 0; pointer-events: none; transform: rotate(180deg); }
+.camera-lens-touch { fill: rgba(255, 244, 214, 0.5); stroke: rgba(255, 251, 238, 0.98); stroke-width: 3; filter: drop-shadow(0 0 5px rgba(255, 240, 200, 0.9)); }
+.camera-lens-fingershape { stroke: rgba(255, 251, 238, 0.5); stroke-width: 1.2; }
+.camera-lens-ripple { fill: none; stroke: rgba(255, 244, 214, 0.7); stroke-width: 1.6; transform-box: fill-box; transform-origin: center; opacity: 0; }
+.camera3d-lens.is-ghost .camera-lens-finger { animation: camera3d-ghost-turn 3.6s ease-in-out 1 both; }
+.camera3d-lens.is-ghost .camera-lens-ripple { animation: camera3d-ghost-press 3.6s ease-out 1 both; }
+@keyframes camera3d-ghost-turn {
+  0% { transform: rotate(180deg); opacity: 0; } 10%, 24% { transform: rotate(180deg); opacity: 1; }
+  78%, 90% { transform: rotate(360deg); opacity: 1; } 100% { transform: rotate(360deg); opacity: 0; }
+}
+@keyframes camera3d-ghost-press { 0%, 8% { transform: scale(0.6); opacity: 0; } 12% { opacity: 0.9; } 24%, 100% { transform: scale(1.5); opacity: 0; } }
+#modal-camera-obscura .camera3d-lens-tip {
+  position: absolute; transform: translateY(-50%); padding: 5px 12px; border-radius: 999px; white-space: nowrap; pointer-events: none;
+  background: rgba(14, 8, 4, 0.8); border: 1px solid rgba(212, 168, 83, 0.45); color: #fde68a;
+  font-family: 'Cinzel', serif; font-size: 0.74rem; font-weight: 700; letter-spacing: 0.08em; text-transform: uppercase;
+  opacity: 0; transition: opacity 0.5s ease;
+}
+#modal-camera-obscura .camera3d-lens-tip.is-on { opacity: 1; }
+#modal-camera-obscura .camera3d-lens-tip.is-away { opacity: 0; }
+/* the subtitles sit at the foot of the stage here: the middle of the floor belongs to the lens. The notice of the calm panel
+   stands beside the lens, on its left (the "Turn the lens" tip has its right), so it never covers the subtitles, the picture or
+   the lens; the script keeps --lens-x, --lens-y and --lens-d on the stage (placeLens). Her hand goes through it. */
+@media (min-width: 601px) {
+  #modal-camera-obscura .chasm3d-stage:not(.is-cine) .chasm3d-subtitle { bottom: 46px; }
+  #modal-camera-obscura .chasm3d-stage.has-lens .calm-toast {
+    left: auto; bottom: auto; right: calc(100% - var(--lens-x) + var(--lens-d) / 2 + 22px); top: var(--lens-y);
+    transform: translate(0, calc(-50% + 8px)); width: max-content; max-width: min(340px, calc(var(--lens-x) - var(--lens-d) / 2 - 40px));
+    text-align: right; pointer-events: none;
+  }
+  #modal-camera-obscura .chasm3d-stage.has-lens .calm-toast.is-on { transform: translate(0, -50%); }
+}
+@media (max-width: 600px) {
+  #modal-camera-obscura .camera3d-lens-tip { font-size: 0.6rem; padding: 4px 8px; letter-spacing: 0.04em; }
+  /* on a phone the stage direction runs the width of the stage, in a few lines under the lens; a notice takes its place for
+     a moment (at the top it covered the picture) */
+  #modal-camera-obscura .chasm3d-stage:not(.is-cine) .chasm3d-subtitle { left: 4%; right: 4%; transform: none; max-width: none; bottom: 46px; }
+  #modal-camera-obscura .calm-toast { top: auto; bottom: 46px; left: 4%; right: 4%; width: auto; max-width: none; transform: translate(0, 8px); }   /* (width: auto: the shared max-content would run a long line off the right edge) */
+  #modal-camera-obscura .calm-toast.is-on { transform: none; }
+  #modal-camera-obscura .chasm3d-stage:has(.calm-toast.is-on) .chasm3d-subtitle { opacity: 0; }
+  /* Hermes's radio line sits in the same strip on a phone (game-radio.css): it steps aside while the notice speaks (the note it
+     announces waits in the panel) */
+  #modal-camera-obscura .chasm3d-stage:has(.calm-toast.is-on) > .game-radio { opacity: 0; }
+}
+/* on a low screen (a laptop at 720, a narrow phone) the smallest lens meets the subtitles: the words stay on top and readable,
+   and her hand still reaches the lens through them (they take no pointer) */
+#modal-camera-obscura .chasm3d-stage:not(.is-cine) .chasm3d-subtitle { z-index: 4; }
+@media (prefers-reduced-motion: reduce) {
+  #modal-camera-obscura .camera3d-beam, .camera-beam-rest, .camera-beam-over, #modal-camera-obscura .camera3d-lens, #modal-camera-obscura .camera3d-lens svg, .camera-lens-dim { transition: none; }
+  #modal-camera-obscura .camera3d-lens.is-grabbed svg { transform: none; }
+  .camera3d-lens.is-teach .camera-lens-teach, .camera3d-lens.is-click .camera-lens-index { animation: none; }
+  .camera3d-lens.is-ghost .camera-lens-finger, .camera3d-lens.is-ghost .camera-lens-ripple { animation: none; opacity: 0; }
+}
+
+/* ---- On a touch screen the picture comes closer (s21-camera-obscura.js, zoomAt); this gives back the whole city ---- */
+#modal-camera-obscura .camera3d-unzoom {
+  position: absolute; z-index: 4; transform: translateY(-6px); opacity: 0; pointer-events: none;
+  padding: 6px 14px; border-radius: 999px; border: 1px solid rgba(238, 241, 246, 0.55); background: rgba(14, 8, 10, 0.82);
+  color: #eef1f6; font: 600 0.78rem/1.2 Inter, system-ui, sans-serif; letter-spacing: 0.03em; cursor: pointer;
+  transition: opacity 0.25s ease, transform 0.25s ease; box-shadow: 0 4px 14px rgba(0, 0, 0, 0.5);
+}
+#modal-camera-obscura .camera3d-unzoom::before { content: ''; position: absolute; inset: -8px -4px; }   /* a finger-sized target (44 px) round the small pill */
+#modal-camera-obscura .camera3d-unzoom.is-on { opacity: 1; transform: none; pointer-events: auto; }
+#modal-camera-obscura .camera3d-unzoom:focus-visible { outline: 2px solid #eef1f6; outline-offset: 2px; }
+@media (prefers-reduced-motion: reduce) { #modal-camera-obscura .camera3d-unzoom { transition: none; } }
+
+/* ---- The Desert signal mirror at the shutters (a use of the satchel, s21-camera-obscura.js sunUse): a warm wash of sun
+   over the picture and a band of light that sweeps across it once ---- */
+#modal-camera-obscura .camera-sunglint {
+  position: absolute; inset: 0; pointer-events: none; overflow: hidden; opacity: 0;
+  background: radial-gradient(ellipse at 50% 55%, rgba(255, 226, 170, 0.26), rgba(255, 226, 170, 0) 72%);
+}
+#modal-camera-obscura .camera-sunglint::before {
+  content: ''; position: absolute; top: -12%; bottom: -12%; left: 0; width: 34%;
+  background: linear-gradient(90deg, rgba(255, 240, 200, 0), rgba(255, 244, 214, 0.55) 50%, rgba(255, 240, 200, 0));
+  transform: translateX(-120%) skewX(-14deg);
+}
+#modal-camera-obscura .camera-sunglint.is-on { animation: camera-sunwash 2.2s ease-out both; }
+#modal-camera-obscura .camera-sunglint.is-on::before { animation: camera-sunsweep 1.8s cubic-bezier(0.3, 0.6, 0.4, 1) 0.15s both; }
+@keyframes camera-sunwash { 0% { opacity: 0; } 14% { opacity: 1; } 65% { opacity: 1; } 100% { opacity: 0; } }
+@keyframes camera-sunsweep { from { transform: translateX(-120%) skewX(-14deg); } to { transform: translateX(320%) skewX(-14deg); } }
+@media (prefers-reduced-motion: reduce) {
+  #modal-camera-obscura .camera-sunglint { display: none; }
+}
+
+/* ---- The deck beside the lens (s21-camera-obscura.js, buildControls): Aim, the draw tube (focus), the aperture iris.
+   Wide stage: both rows to the right of the lens. Phone: aim and iris left of the lens, the tube standing right of it ---- */
+#modal-camera-obscura .camera3d-deck {
+  position: absolute; z-index: 4; display: flex; align-items: center; gap: 8px; pointer-events: auto;
+  transition: opacity 0.5s ease, transform 0.5s ease; transform: translateY(-100%);
+}
+#modal-camera-obscura .camera3d-deck-r { transform: none; }
+#modal-camera-obscura .camera3d-deck.is-away { opacity: 0; pointer-events: none; transform: translateY(calc(-100% + 8px)); }
+#modal-camera-obscura .camera3d-deck-r.is-away { transform: translateY(8px); }
+#modal-camera-obscura .camera3d-aim { display: flex; gap: 4px; }
+#modal-camera-obscura .camera3d-aim-btn, #modal-camera-obscura .camera3d-aim-cycle {
+  min-height: 44px; min-width: 64px; padding: 0 12px; border-radius: 999px; border: 1px solid rgba(212, 168, 83, 0.5);
+  background: rgba(14, 8, 4, 0.84); color: #e7dcc8; cursor: pointer; white-space: nowrap;
+  font: 700 0.72rem/1 'Cinzel', serif; letter-spacing: 0.08em; text-transform: uppercase;
+  transition: background 0.25s ease, color 0.25s ease, border-color 0.25s ease, transform 0.12s ease;
+}
+#modal-camera-obscura .camera3d-aim-btn:hover, #modal-camera-obscura .camera3d-aim-cycle:hover { border-color: #fde68a; }
+#modal-camera-obscura .camera3d-aim-btn:active, #modal-camera-obscura .camera3d-aim-cycle:active { transform: scale(0.96); }
+#modal-camera-obscura .camera3d-aim-btn.is-on { background: linear-gradient(180deg, #f3d990, #c99a3b 55%, #8a6424); color: #1a1108; border-color: #fde68a; }
+#modal-camera-obscura .camera3d-aim-mark { display: inline-block; width: 0; }
+#modal-camera-obscura .camera3d-aim-btn.is-set .camera3d-aim-mark { width: auto; margin-right: 5px; }
+#modal-camera-obscura .camera3d-aim-btn.is-set .camera3d-aim-mark::before { content: '✓'; }
+#modal-camera-obscura .camera3d-aim-cycle { display: none; }
+#modal-camera-obscura .camera3d-aim-k { color: #b8a07a; margin-right: 2px; }
+#modal-camera-obscura .camera3d-iris { position: relative; flex: 0 0 auto; width: 52px; height: 52px; padding: 0; border: none; border-radius: 50%; background: none; cursor: pointer; }
+#modal-camera-obscura .camera3d-iris svg { display: block; width: 100%; height: 100%; filter: drop-shadow(0 3px 6px rgba(0, 0, 0, 0.6)); }
+#modal-camera-obscura .camera3d-iris:focus-visible, #modal-camera-obscura .camera3d-focus:focus-visible { outline: 2px solid #fde68a; outline-offset: 3px; }
+.camera3d-iris-rim { fill: #1a1108; stroke: #7a5a22; stroke-width: 2; }
+.camera3d-iris-blades path { fill: none; stroke: #c99a3b; stroke-width: 1.4; stroke-linecap: round; opacity: 0.8; }
+.camera3d-iris-blades, .camera3d-iris-hole { transition: transform 0.4s cubic-bezier(0.3, 1.4, 0.5, 1); }
+.camera3d-iris-light { fill: #ffe8b8; filter: drop-shadow(0 0 4px #ffe8b8); }
+.camera3d-iris-edge { fill: none; stroke: #f3d990; stroke-width: 1.2; opacity: 0.7; }
+#modal-camera-obscura .camera3d-iris-name {
+  position: absolute; left: 50%; top: 100%; transform: translate(-50%, 2px); white-space: nowrap; pointer-events: none;
+  font: 700 0.6rem/1 'Cinzel', serif; letter-spacing: 0.1em; text-transform: uppercase; color: #d6c3a0; text-shadow: 0 1px 2px #000;
+}
+#modal-camera-obscura .camera3d-focus {
+  display: flex; align-items: center; gap: 8px; width: 100%; min-height: 44px; padding: 0 12px; box-sizing: border-box;
+  border-radius: 999px; border: 1px solid rgba(212, 168, 83, 0.5); background: rgba(14, 8, 4, 0.84);
+  touch-action: none; cursor: ew-resize; user-select: none; -webkit-user-select: none; transition: border-color 0.3s ease, box-shadow 0.3s ease;
+}
+#modal-camera-obscura .camera3d-focus.is-held { cursor: grabbing; }
+#modal-camera-obscura .camera3d-focus-end { font: 700 0.6rem/1 'Cinzel', serif; letter-spacing: 0.1em; text-transform: uppercase; color: #b8a07a; transition: color 0.3s ease; }
+#modal-camera-obscura .camera3d-tube { position: relative; flex: 1; height: 18px; border-radius: 9px; background: linear-gradient(180deg, #2c1c08, #140c04); box-shadow: inset 0 1px 3px #000; overflow: hidden; }
+#modal-camera-obscura .camera3d-tube-in {
+  position: absolute; left: 0; top: 3px; bottom: 3px; width: calc(14% + var(--u, 0.5) * 78%); border-radius: 0 6px 6px 0;
+  background: repeating-linear-gradient(90deg, rgba(40, 24, 6, 0.55) 0 1px, transparent 1px 7px), linear-gradient(180deg, #f3d990, #c99a3b 45%, #8a6424);
+}
+#modal-camera-obscura .camera3d-tube-needle { position: absolute; top: 0; bottom: 0; left: calc(14% + var(--u, 0.5) * 78% - 1.5px); width: 3px; background: #fff3c4; box-shadow: 0 0 6px #fff3c4; }
+#modal-camera-obscura .camera3d-focus.is-in { border-color: #fde68a; box-shadow: 0 0 14px rgba(253, 230, 138, 0.45); }
+#modal-camera-obscura .camera3d-focus.is-in .camera3d-focus-end { color: #fde68a; }
+#modal-camera-obscura .camera3d-focus.is-click { animation: camera3d-focus-click 0.6s ease-out; }
+@keyframes camera3d-focus-click { 0% { box-shadow: 0 0 0 0 rgba(253, 230, 138, 0.9); } 100% { box-shadow: 0 0 0 14px rgba(253, 230, 138, 0); } }
+/* on a phone: the aim cycles with one button, and the tube stands upright (up: farther) */
+#modal-camera-obscura .camera3d-deck.is-narrow { transform: translateY(-50%); flex-direction: column; align-items: stretch; gap: 6px; }
+#modal-camera-obscura .camera3d-deck.is-narrow.is-away { transform: translateY(calc(-50% + 8px)); }
+#modal-camera-obscura .camera3d-deck-l.is-narrow { align-items: flex-end; }
+#modal-camera-obscura .camera3d-deck.is-narrow .camera3d-aim { display: none; }
+#modal-camera-obscura .camera3d-deck.is-narrow .camera3d-aim-cycle { display: inline-flex; align-items: center; justify-content: center; gap: 4px; width: 100%; min-width: 0; padding: 0 8px; font-size: 0.66rem; }
+#modal-camera-obscura .camera3d-deck.is-narrow .camera3d-iris { width: 44px; height: 44px; margin-bottom: 10px; }
+#modal-camera-obscura .camera3d-deck.is-narrow .camera3d-iris-name { left: auto; right: 100%; top: 50%; transform: translate(-4px, -50%); }
+#modal-camera-obscura .camera3d-deck-r.is-narrow .camera3d-focus { flex-direction: column-reverse; width: 44px; height: 100%; padding: 8px 0; border-radius: 22px; cursor: ns-resize; }
+#modal-camera-obscura .camera3d-deck-r.is-narrow .camera3d-focus-end { font-size: 0.5rem; letter-spacing: 0.04em; }
+#modal-camera-obscura .camera3d-deck-r.is-narrow .camera3d-tube { flex: 1; width: 16px; height: auto; }
+#modal-camera-obscura .camera3d-deck-r.is-narrow .camera3d-tube-in { left: 3px; right: 3px; top: auto; bottom: 0; width: auto; height: calc(14% + var(--u, 0.5) * 78%); border-radius: 6px 6px 0 0;
+  background: repeating-linear-gradient(0deg, rgba(40, 24, 6, 0.55) 0 1px, transparent 1px 7px), linear-gradient(90deg, #f3d990, #c99a3b 45%, #8a6424); }
+#modal-camera-obscura .camera3d-deck-r.is-narrow .camera3d-tube-needle { left: 0; right: 0; top: auto; width: auto; height: 3px; bottom: calc(14% + var(--u, 0.5) * 78% - 1.5px); }
+@media (max-width: 600px) {
+  #modal-camera-obscura .calm-toast { pointer-events: none; }
+}
+@media (prefers-reduced-motion: reduce) {
+  #modal-camera-obscura .camera3d-deck, .camera3d-iris-blades, .camera3d-iris-hole, #modal-camera-obscura .camera3d-focus { transition: none; }
+  #modal-camera-obscura .camera3d-focus.is-click { animation: none; }
+}
+/* a phone held sideways: stacked, the lens and the deck fall under the fold, so the panel stands beside the scene again, as in the
+   Lantern and the Mirror Stage, and scrolls on its own */
+@media (max-width: 980px) and (max-height: 500px) and (orientation: landscape) {
+  #modal-camera-obscura .chasm3d-body { grid-template-columns: minmax(0, 1fr) minmax(250px, 34%); }
+  #modal-camera-obscura .chasm3d-stage { height: 100%; min-height: 0; }
+  #modal-camera-obscura .chasm3d-body > .chasm3d-panel { max-height: 100%; border-top: 0; border-left: 1.5px solid rgba(201, 154, 59, 0.3); }
+}
+/* the lens in the left margin (a phone held sideways): the notice cannot stand left of it, so it runs along the foot of the stage */
+#modal-camera-obscura .chasm3d-stage.is-lens-side.has-lens .calm-toast {
+  top: auto; bottom: 6px; left: 14%; right: 14%; width: auto; max-width: none; text-align: center; transform: translate(0, 8px); pointer-events: none;
+}
+#modal-camera-obscura .chasm3d-stage.is-lens-side.has-lens .calm-toast.is-on { transform: none; }

@@ -1,0 +1,152 @@
+    /* ---- Station 21 · The Camera Obscura ---- */
+    .camera-lead { margin: 0 0 8px; font-size: 0.84rem; }
+    .camera-speaker:empty { display: none; }
+    .camera-wall {
+      border: 1px solid rgba(201, 154, 59, 0.45);
+      border-radius: 12px;
+      background: #070506;
+      box-shadow: inset 0 0 40px rgba(0, 0, 0, 0.9);
+      overflow: hidden;
+      line-height: 0;
+    }
+    .camera-city { display: block; width: 100%; height: auto; transition: filter 0.2s ease; user-select: none; -webkit-user-select: none; }
+    .camera-wall-bg { fill: #070506; }
+    .camera-sky { fill: rgba(246, 227, 176, 0.05); }
+    .camera-wall-edge { fill: none; stroke: rgba(201, 154, 59, 0.2); stroke-width: 2; }
+    .camera-line { fill: none; stroke: #f3e2b8; stroke-width: 2.4; stroke-linejoin: round; stroke-linecap: round; opacity: 0.92; }
+    .camera-line.is-wall { fill: rgba(246, 227, 176, 0.1); }
+    .camera-line.is-roof { fill: rgba(246, 227, 176, 0.26); }
+    .camera-smoke { fill: none; stroke: #f3e2b8; stroke-width: 1.6; opacity: 0.7; transform-box: fill-box; transform-origin: center; animation: camera-smoke-rise 4.2s ease-in-out infinite; }
+    @keyframes camera-smoke-rise { 0%, 100% { opacity: 0.35; transform: translateY(0) scale(0.92); } 50% { opacity: 0.8; transform: translateY(-5px) scale(1.06); } }
+    .camera-spot { fill: transparent; stroke: transparent; stroke-width: 2; cursor: default; }
+    .camera-city.is-sharp .camera-spot { cursor: pointer; }
+    .camera-city.is-sharp .camera-spot:hover { stroke: rgba(253, 230, 138, 0.7); fill: rgba(253, 230, 138, 0.06); }
+    .camera-spot:focus-visible { stroke: #fde68a; stroke-width: 4; fill: rgba(253, 230, 138, 0.08); }
+    /* on a touch screen each place gets a wide invisible margin, so a finger on a narrow house still lands on it: the first
+       touch only brings that part of the city closer (s21-camera-obscura.js, zoomAt), and once it is close a thin margin is enough */
+    @media (pointer: coarse) {
+      .camera-spot:not(:focus-visible) { stroke-width: 80px; }
+      .is-zoomed .camera-spot:not(:focus-visible) { stroke-width: 12px; }
+    }
+    /* the engraving of the page as light on plaster, and the four changes in the same pencil */
+    .camera-pencil { fill: none; stroke: #fff1cc; stroke-width: 2.3; stroke-linecap: round; stroke-linejoin: round; opacity: 0.95; }
+    .camera-pencil-fill { fill: rgba(255, 241, 204, 0.16); stroke: none; }
+    .camera-smoke.is-new { stroke-width: 2.2; opacity: 0.95; }
+    /* a ring round each change already seen; a new one draws itself, with a small burst of light */
+    .camera-mark { fill: none; stroke: #ffe7a3; stroke-width: 3.2; stroke-linecap: round; opacity: 0.85; stroke-dasharray: 100; stroke-dashoffset: 0; }
+    .camera-mark.is-fire { stroke: #ffb27a; stroke-width: 4; }
+    .camera-mark.is-new { animation: camera-mark-draw 0.9s ease-out both; }
+    @keyframes camera-mark-draw { from { stroke-dashoffset: 100; opacity: 1; } to { stroke-dashoffset: 0; } }
+    .camera-spark { transform-box: view-box; transform-origin: 0 0; animation: camera-spark 1.1s ease-out both; }
+    .camera-spark path { stroke: #fff4cf; stroke-width: 3; stroke-linecap: round; }
+    .camera-spark circle { fill: #fff4cf; }
+    @keyframes camera-spark { 0% { transform: scale(0.3); opacity: 0; } 18% { opacity: 1; } 100% { transform: scale(1.45); opacity: 0; } }
+    /* the last stretch before upright: the city quivers, more the closer it comes */
+    .camera-city.is-near .camera-scene { animation: camera-near 0.18s steps(2, jump-none) infinite; }
+    @keyframes camera-near {
+      0% { transform: translate(calc(var(--near, 0) * 2.4px), calc(var(--near, 0) * -1.2px)); }
+      100% { transform: translate(calc(var(--near, 0) * -2.4px), calc(var(--near, 0) * 1.2px)); }
+    }
+    /* the finale (s21-camera-obscura.js finale): a column of smoke climbs from the narrow house, thicker while the picture
+       glides up to it, and it goes on breathing there once the hideout is found */
+    .camera-smoke-col circle { fill: rgba(255, 241, 204, 0.12); stroke: #fff1cc; stroke-width: 1.4; transform-box: fill-box; transform-origin: center;
+      animation: camera-smoke-col 2.66s ease-out infinite both; }
+    .camera-city.is-finale .camera-smoke-col circle { stroke-width: 2; fill: rgba(255, 241, 204, 0.2); }
+    @keyframes camera-smoke-col {
+      0% { opacity: 0; transform: translate(0, 0) scale(0.5); }
+      15% { opacity: 0.95; }
+      100% { opacity: 0; transform: translate(14px, -96px) scale(2.6); }
+    }
+    .camera-controls { display: flex; align-items: center; gap: 14px; margin-top: 10px; }
+    .camera-ring { flex: 0 0 auto; width: 112px; height: 112px; border-radius: 50%; touch-action: none; cursor: grab; user-select: none; -webkit-user-select: none; }
+    .camera-ring[aria-disabled="true"] { cursor: default; opacity: 0.6; }
+    .camera-ring svg { display: block; width: 100%; height: 100%; }
+    .camera-ring-track { fill: rgba(20, 8, 16, 0.85); stroke: rgba(201, 154, 59, 0.6); stroke-width: 6; }
+    .camera-ring-lens { fill: #0c0709; stroke: rgba(246, 227, 176, 0.35); stroke-width: 1.5; }
+    .camera-ring-mark { fill: #fde68a; }
+    .camera-ring-knob { fill: #f7dc8c; stroke: #3b2a17; stroke-width: 2; }
+    .camera-ring-text { font-size: 0.84rem; line-height: 1.4; }
+    .camera-lead { margin: 0 0 8px; font-size: 0.84rem; line-height: 1.45; color: #e7dcc8; }
+    .camera-ring-keys { margin-top: 4px; font-size: 0.74rem; color: #b8a07a; }
+    .camera-changes { list-style: none; margin: 10px 0 0; padding: 0; display: flex; flex-wrap: wrap; gap: 6px; }
+    .camera-change { padding: 3px 10px; border-radius: 999px; border: 1px dashed rgba(201, 154, 59, 0.45); font-size: 0.76rem; color: #b8a07a; }
+    .camera-change.is-found { border-style: solid; border-color: #f7dc8c; color: #f7dc8c; background: rgba(247, 220, 140, 0.08); }
+    @media (prefers-reduced-motion: reduce) { .camera-smoke { animation: none; } .camera-city { transition: none; } .camera-city.is-near .camera-scene, .camera-mark.is-new, .camera-spark { animation: none; }
+      .camera-smoke-col circle { animation: none; opacity: 0.6; } .camera-smoke-col circle + circle { display: none; } }
+    /* the reward (hub/js/reward-screen.js): the four changes on the wall, the fire last */
+    /* (the shared .rw-map svg rule makes plans square: this one is a wide strip of city) */
+    .camera-reward .rw-map svg.camera-rw-city { display: block; width: 100%; max-width: 520px; height: auto; aspect-ratio: 1376 / 494; margin: 2px auto 10px; border-radius: 6px; overflow: hidden; box-shadow: 0 0 0 1px rgba(90, 22, 38, 0.25); }
+    .camera-rw-paper { fill: #f4ecde; }
+    /* the city card stands at the top of its column and stays in sight while the right column scrolls */
+    .camera-reward .rw-grid { align-items: start; }
+    .camera-reward .rw-map { position: sticky; top: 8px; }
+    .camera-rw-city .camera-pencil { stroke: #3a221e; stroke-width: 2.6; opacity: 1; }
+    .camera-rw-city .camera-pencil-fill { fill: rgba(58, 34, 30, 0.14); }
+    .camera-rw-ring { fill: none; stroke: #5a1626; stroke-width: 4.5; stroke-linecap: round; stroke-dasharray: 100; stroke-dashoffset: 100; animation: camera-rw-ring 0.8s ease-out var(--t, 1s) forwards; }
+    .camera-rw-ring.is-fire { stroke: #b3122e; stroke-width: 6; }
+    .camera-rw-ring.is-missed { stroke: #8a6a66; stroke-width: 3; stroke-dasharray: 5 4; stroke-dashoffset: 0; animation: none; opacity: 0.8; }
+    @keyframes camera-rw-ring { to { stroke-dashoffset: 0; } }
+    @media (prefers-reduced-motion: reduce) { .camera-rw-ring { animation: none; stroke-dashoffset: 0; } }
+    .camera-rw-changes { font-style: normal; text-align: left; }
+    .camera-rw-changes .is-missed { color: #a8987f; }
+    /* ---- The three acts (6 Dec 2026): the city alive, the light that comes and goes, the band of the aimed hole ---- */
+    .camera-spot { pointer-events: none; }   /* (her finger points anywhere on the wall; the places are for the keyboard) */
+    .camera-city.is-case .camera-spots, .camera-city.is-won .camera-spots { display: none; }
+    .camera-change-art.is-sub { opacity: var(--sub, 1); transition: opacity 0.9s ease; }
+    .camera-change-art.is-chalk .camera-pencil { stroke-width: 1.5; stroke-dasharray: 3.2 1.1; opacity: 0.9; }
+    .camera-pencil.is-hatch { stroke-width: 1.1; opacity: 0.85; }
+    .camera-pencil-fill.is-soot { fill: rgba(255, 241, 204, 0.2); }
+    .camera-pencil-fill.is-steam { fill: rgba(255, 249, 232, 0.3); }
+    .camera-smoke.is-steam { stroke-width: 2.2; fill: rgba(255, 249, 232, 0.14); animation-duration: 5.2s; }
+    .camera-smoke.is-soot { stroke-width: 2.4; stroke-dasharray: 2 2.4; animation-duration: 3.2s; }
+    .camera-ember { fill: #ffd98a; transform-box: fill-box; transform-origin: center; animation: camera-ember 1.85s linear infinite; }
+    @keyframes camera-ember { 0% { opacity: 0; transform: translate(0, 0); } 15% { opacity: 1; } 100% { opacity: 0; transform: translate(9px, -46px); } }
+    .camera-lamp { opacity: 0; transition: opacity 0.12s linear; }
+    .camera-lamp.is-lit { opacity: 1; }
+    .camera-lamp-pane { fill: #fff4c8; }
+    .camera-pencil.is-figure { stroke-width: 1.8; }
+    .camera-walker .camera-pencil-fill { fill: rgba(255, 241, 204, 0.22); }
+    .camera-walker.is-hooded .camera-pencil-fill { fill: rgba(255, 241, 204, 0.3); }
+    .camera-cloud { transition: opacity 1.2s ease; }
+    .camera-pencil.is-cloud { stroke-width: 1.5; opacity: 0.7; }
+    .camera-pencil-fill.is-cloud { fill: rgba(255, 241, 204, 0.08); }
+    .camera-band-shade { fill: #000; opacity: 0.9; }
+    .camera-band-soft { opacity: 0.9; }
+    .camera-dim { fill: #000; opacity: 0; pointer-events: none; transition: opacity 0.6s ease; }
+    .camera-band, .camera-dim, .camera-life, .camera-clouds, .camera-lamp, .camera-embers { pointer-events: none; }
+    .camera-smoke-col, .camera-smoke, .camera-spark, .camera-mark { pointer-events: none; }   /* (drifting smoke and rings must not catch the click meant for a fire: the wall reads where she points) */
+    /* Act III: the three fires on the wall, each a ring of light to choose */
+    .camera-hearth { display: none; }
+    .camera-city.is-case:not(.is-won) .camera-hearth { display: inline; cursor: pointer; }
+    .camera-hearth-hit { fill: transparent; }
+    .camera-hearth-ring { fill: none; stroke: #ffd9a0; stroke-width: 2.6; stroke-linecap: round; stroke-dasharray: 100; animation: camera-hearth 2.4s ease-in-out infinite; }
+    .camera-hearth:hover .camera-hearth-ring, .camera-hearth:focus-visible .camera-hearth-ring { stroke: #fff1cc; stroke-width: 3.6; }
+    .camera-hearth.is-on .camera-hearth-ring { stroke: #ffb27a; stroke-width: 4.4; animation: none; opacity: 1; }
+    .camera-hearth:focus { outline: none; }
+    @keyframes camera-hearth { 0%, 100% { opacity: 0.55; } 50% { opacity: 1; } }
+    /* the panel: the three parts of the city in focus, the fires and the clues of the case */
+    .camera-setup { list-style: none; margin: 10px 0 0; padding: 0; display: flex; flex-wrap: wrap; gap: 6px; }
+    .camera-setup-item { padding: 4px 10px; border-radius: 999px; border: 1px dashed rgba(201, 154, 59, 0.45); font-size: 0.78rem; color: #b8a07a; }
+    .camera-setup-item.is-aimed { border-style: solid; color: #e7dcc8; }
+    .camera-setup-item.is-set { border-style: solid; border-color: #f7dc8c; color: #f7dc8c; background: rgba(247, 220, 140, 0.08); }
+    .camera-change.is-fresh { animation: camera-chip-in 0.9s ease-out both; }
+    @keyframes camera-chip-in { 0% { transform: scale(0.9); box-shadow: 0 0 0 0 rgba(247, 220, 140, 0.7); } 60% { transform: scale(1.04); box-shadow: 0 0 0 8px rgba(247, 220, 140, 0); } 100% { transform: none; } }
+    .camera-hearths { display: flex; flex-wrap: wrap; gap: 8px; margin: 6px 0 10px; }
+    .camera-hearth-btn, .camera-clue { min-height: 44px; padding: 6px 14px; border-radius: 12px; border: 1px solid rgba(201, 154, 59, 0.5); background: rgba(20, 10, 8, 0.6);
+      color: #e7dcc8; font: 600 0.82rem/1.25 Inter, system-ui, sans-serif; text-align: left; cursor: pointer; transition: background 0.2s ease, border-color 0.2s ease, transform 0.15s ease; }
+    .camera-hearth-btn:hover, .camera-clue:hover { border-color: #f7dc8c; }
+    .camera-hearth-btn:active, .camera-clue:active { transform: scale(0.97); }
+    .camera-hearth-btn.is-on { border-color: #ffb27a; background: rgba(255, 178, 122, 0.16); color: #ffe3c8; }
+    .camera-hearth-dot { display: inline-block; width: 9px; height: 9px; margin-right: 7px; border-radius: 50%; background: #ffb27a; box-shadow: 0 0 8px #ffb27a; vertical-align: 1px; }
+    .camera-clues { display: grid; grid-template-columns: repeat(auto-fill, minmax(150px, 1fr)); gap: 6px; }
+    .camera-clue.is-on { border-color: #f7dc8c; background: rgba(247, 220, 140, 0.16); color: #fff1cc; }
+    .camera-clue.is-on::before { content: '✓ '; }
+    .camera-hearth-btn:disabled, .camera-clue:disabled { cursor: default; opacity: 0.75; }
+    .camera-case-row { display: flex; align-items: center; justify-content: space-between; gap: 10px; margin-top: 10px; flex-wrap: wrap; }
+    .camera-case-note { font-size: 0.78rem; color: #b8a07a; }
+    .camera-accuse { min-height: 44px; }
+    .camera-accuse:disabled { opacity: 0.5; cursor: default; }
+    @media (prefers-reduced-motion: reduce) {
+      .camera-ember, .camera-hearth-ring, .camera-change.is-fresh { animation: none; }
+      .camera-change-art.is-sub, .camera-cloud, .camera-dim, .camera-lamp { transition: none; }
+    }

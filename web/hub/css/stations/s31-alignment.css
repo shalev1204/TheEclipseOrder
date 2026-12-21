@@ -1,0 +1,245 @@
+/* Station 31 · The Alignment (Tower I, the return). The shared look of the 3D rooms lives in s10-chasm-walk.css and
+   calm-panel.css; here: the night blue and cold brass of the terrace, the read-out of the ring in hand, his sand-glass,
+   the loupe on the chart, the ghost hand, the three rings of the printed block, and the room's own stand-in for the memory. */
+#modal-alignment [hidden] { display: none !important; }
+#modal-alignment .chasm3d-window { background: #0a1020; border-color: #b08d3c; box-shadow: 0 24px 64px rgba(0, 0, 0, 0.95), 0 0 36px rgba(90, 130, 220, 0.22); }
+#modal-alignment .chasm-header-bar { background: linear-gradient(180deg, rgba(18, 30, 60, 0.98), rgba(10, 16, 34, 0.98)); border-bottom-color: rgba(176, 141, 60, 0.5); }
+#modal-alignment .chasm-header-title { color: #f6dc9a; }
+#modal-alignment .chasm-header-subtitle { color: rgba(190, 210, 240, 0.78); }
+#modal-alignment .chasm3d-panel { background: linear-gradient(180deg, #0d162c, #090e1c); }
+#modal-alignment .chasm3d-hud { z-index: 3; }
+#modal-alignment .chasm3d-fade { background: #02030a; }
+#modal-alignment .chasm3d-stage { background: #03050c; outline: none; }
+#modal-alignment .chasm3d-stage:focus-visible { box-shadow: inset 0 0 0 2px rgba(246, 220, 154, 0.7); }
+#modal-alignment .chasm3d-canvas { cursor: default; touch-action: none; }
+#modal-alignment .chasm3d-canvas.is-grab { cursor: grab; }
+#modal-alignment .chasm3d-canvas.is-held { cursor: grabbing; }
+#modal-alignment .chasm3d-canvas.is-ring, #modal-alignment .chasm3d-canvas.is-turning {
+  cursor: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='32' height='32' viewBox='0 0 32 32'%3E%3Cpath d='M16 5a11 11 0 1 0 10.4 7.4' fill='none' stroke='%23120c04' stroke-width='5' stroke-linecap='round'/%3E%3Cpath d='M16 5a11 11 0 1 0 10.4 7.4' fill='none' stroke='%23fde68a' stroke-width='2.4' stroke-linecap='round'/%3E%3Cpath d='M21.5 11.5l5.4 1.5 1.3-5.6z' fill='%23fde68a' stroke='%23120c04' stroke-width='1.2' stroke-linejoin='round'/%3E%3C/svg%3E") 16 16, alias;
+}
+#modal-alignment .calm-toast { bottom: auto; top: 12px; left: 12px; right: auto; transform: none; max-width: min(36%, 330px); text-align: left; }
+#modal-alignment .chasm3d-stage:not(.is-cine) .chasm3d-subtitle { bottom: 54px; max-width: min(66%, 640px); font-size: 0.96rem; line-height: 1.3; padding: 6px 12px; }
+
+/* the read-out of the ring in hand: brass figures, drifting and pale while the plumb line is not set */
+#modal-alignment .alignment-readout {
+  position: absolute; left: 50%; bottom: 12px; transform: translateX(-50%); pointer-events: none; white-space: nowrap;
+  padding: 6px 16px; border-radius: 16px; background: rgba(8, 12, 24, 0.86); border: 1px solid rgba(176, 141, 60, 0.6);
+  color: #e6ecf8; font-family: 'Cinzel', serif; font-size: 1.02rem; font-weight: 600; letter-spacing: 0.04em; font-variant-numeric: tabular-nums;
+  transition: color 0.25s ease, border-color 0.25s ease, box-shadow 0.25s ease;
+}
+#modal-alignment .alignment-readout.is-false { color: rgba(170, 190, 230, 0.75); border-style: dashed; }
+#modal-alignment .alignment-readout.is-set { color: #f6dc9a; }
+#modal-alignment .alignment-readout.is-true { color: #fde68a; border-color: #fde68a; box-shadow: 0 0 16px rgba(253, 230, 138, 0.45); }
+#modal-alignment .alignment-readout.is-true::after { content: ' · true'; }
+
+/* hoarfrost at the edge of the stage (frost_glass.webp): faint always, it creeps inward while his sand runs low (--cold, 0…1) */
+#modal-alignment .chasm3d-stage { --cold: 0; }
+#modal-alignment .alignment-frost { position: absolute; inset: 0; z-index: 2; pointer-events: none; background-size: cover; background-position: center; mix-blend-mode: screen;
+  opacity: calc(0.18 + 0.4 * var(--cold));
+  -webkit-mask-image: radial-gradient(ellipse at 50% 55%, transparent calc(62% - 26% * var(--cold)), #000 calc(104% - 18% * var(--cold)));
+  mask-image: radial-gradient(ellipse at 50% 55%, transparent calc(62% - 26% * var(--cold)), #000 calc(104% - 18% * var(--cold))); }
+#modal-alignment .alignment-frost.is-plain { mix-blend-mode: normal; opacity: calc(0.1 + 0.3 * var(--cold)); }
+#modal-alignment .chasm3d-stage.is-cine .alignment-frost, #modal-alignment .chasm3d-stage.is-flat .alignment-frost { opacity: 0; }
+
+/* the card of an object that comes into play: its photograph and its name, for a few seconds, at the left of the scene */
+#modal-alignment .alignment-card { position: absolute; left: 12px; top: 50%; z-index: 3; display: flex; align-items: center; gap: 10px; pointer-events: none; padding: 8px 14px 8px 8px; border-radius: 14px;
+  background: rgba(8, 12, 24, 0.88); border: 1px solid rgba(176, 141, 60, 0.6); box-shadow: 0 8px 22px rgba(0, 0, 0, 0.55), 0 0 18px rgba(253, 230, 138, 0.12);
+  opacity: 0; transform: translate(-16px, -50%); transition: opacity 0.4s ease, transform 0.5s cubic-bezier(0.2, 0.9, 0.3, 1.2); }
+#modal-alignment .alignment-card.is-on { opacity: 1; transform: translate(0, -50%); }
+#modal-alignment .alignment-card img { width: 64px; height: 64px; object-fit: contain; filter: drop-shadow(0 3px 6px rgba(0, 0, 0, 0.6)); }
+#modal-alignment .alignment-card span { color: #f6dc9a; font-family: 'Cinzel', serif; font-size: 0.8rem; font-weight: 600; letter-spacing: 0.04em; max-width: 9em; line-height: 1.25; }
+
+/* his sand-glass, so that it can be read on a small screen too: a thin ring that empties */
+#modal-alignment .alignment-glass { --k: 1; position: absolute; right: 12px; top: 12px; display: flex; align-items: center; gap: 8px; pointer-events: none;
+  padding: 5px 11px 5px 6px; border-radius: 16px; background: rgba(8, 12, 24, 0.8); border: 1px solid rgba(176, 141, 60, 0.45); color: #c8d4ea; font-family: 'Cinzel', serif; font-size: 0.66rem; letter-spacing: 0.08em; text-transform: uppercase; }
+#modal-alignment .alignment-glass i { width: 22px; height: 22px; border-radius: 50%; background: conic-gradient(#e8c880 calc(var(--k) * 360deg), rgba(60, 70, 100, 0.6) 0); -webkit-mask: radial-gradient(circle, transparent 5px, #000 6px); mask: radial-gradient(circle, transparent 5px, #000 6px); }
+#modal-alignment .alignment-glass.is-down i { background: rgba(60, 70, 100, 0.6); }
+/* the ring alone says it (its meaning is in the aria-label and in How to play); in its last seconds it beats */
+#modal-alignment .alignment-glass { padding: 6px; gap: 0; }
+#modal-alignment .alignment-glass span { display: none; }
+#modal-alignment .alignment-glass i { width: 26px; height: 26px; }
+#modal-alignment .alignment-glass.is-low { border-color: #fde68a; animation: alignment-beat 1s ease-in-out infinite; }
+@keyframes alignment-beat { 0%, 100% { box-shadow: 0 0 0 rgba(253, 230, 138, 0); transform: scale(1); } 12% { box-shadow: 0 0 16px rgba(253, 230, 138, 0.7); transform: scale(1.16); } }
+#modal-alignment .alignment-glass.is-down span::after { content: ' · laid down'; }
+/* the last act: the same dial is the light of the three lines, gold, filling while she holds them against his two hands */
+#modal-alignment .alignment-glass.is-light { border-color: rgba(253, 230, 138, 0.7); box-shadow: 0 0 calc(4px + 18px * var(--k)) rgba(253, 230, 138, calc(0.15 + 0.5 * var(--k))); }
+#modal-alignment .alignment-glass.is-light i { background: conic-gradient(#fff3c4 calc(var(--k) * 360deg), rgba(60, 70, 100, 0.6) 0); }
+
+/* the frosted window: a canvas over the stage, under the controls; it takes the hand only in the last proof */
+#modal-alignment .alignment-trace { position: absolute; inset: 0; width: 100%; height: 100%; z-index: 3; pointer-events: none; touch-action: none; opacity: 0; transition: opacity 0.9s ease; }
+#modal-alignment .chasm3d-stage.is-frost .alignment-trace { pointer-events: auto; opacity: 1; cursor: crosshair; }
+#modal-alignment .chasm3d-stage.is-frost .alignment-readout { display: none; }
+#modal-alignment .chasm3d-stage.is-frost .chasm3d-subtitle { z-index: 4; }
+@media (prefers-reduced-motion: reduce) { #modal-alignment .alignment-trace { transition: none; } }
+
+/* the loupe on the mended chart */
+#modal-alignment .alignment-loupe { position: absolute; left: 12px; top: 118px; width: clamp(150px, 26%, 250px); pointer-events: none; display: flex; flex-direction: column; align-items: center; gap: 6px; animation: alignment-in 0.25s ease both; }
+#modal-alignment .alignment-loupe canvas { width: 100%; height: auto; aspect-ratio: 1; border-radius: 50%; display: block; border: 3px solid #b08d3c; box-shadow: 0 0 0 1px #2c1f0a, 0 0 0 5px rgba(60, 44, 16, 0.9), 0 8px 22px rgba(0, 0, 0, 0.7), inset 0 0 18px rgba(0, 0, 0, 0.35); background: #d6bd86; }
+#modal-alignment .alignment-loupe-tag { padding: 2px 9px; border-radius: 9px; background: rgba(8, 12, 24, 0.82); border: 1px solid rgba(176, 141, 60, 0.45); color: #f6dc9a; font-family: 'Cinzel', serif; font-size: 0.62rem; letter-spacing: 0.08em; text-transform: uppercase; white-space: nowrap; }
+@keyframes alignment-in { from { opacity: 0; } to { opacity: 1; } }
+
+/* the ghost hand that turns a ring, the first time */
+#modal-alignment .alignment-ghost { --press: 0; position: absolute; left: 0; top: 0; width: 0; height: 0; z-index: 2; pointer-events: none; will-change: transform, opacity; }
+#modal-alignment .alignment-ghost svg { position: absolute; left: -21px; top: -5px; width: 44px; height: auto; overflow: visible; fill: rgba(255, 248, 230, 0.94); stroke: #1a1408; stroke-width: 1.6; stroke-linejoin: round;
+  filter: drop-shadow(0 0 7px rgba(253, 230, 138, 0.75)) drop-shadow(0 3px 5px rgba(0, 0, 0, 0.6)); transform-origin: 21px 5px; transform: scale(calc(1.1 - 0.12 * var(--press))); }
+#modal-alignment .alignment-ghost i { position: absolute; left: -19px; top: -19px; width: 38px; height: 38px; border-radius: 50%; box-sizing: border-box; border: 2px solid rgba(253, 230, 138, 0.95); background: rgba(253, 230, 138, 0.16); opacity: var(--press); transform: scale(calc(1.5 - 0.5 * var(--press))); }
+#modal-alignment .alignment-ghost b { position: absolute; left: 0; top: 58px; transform: translateX(-50%); white-space: nowrap; padding: 4px 10px; border-radius: 10px; background: rgba(8, 12, 24, 0.84); border: 1px solid rgba(176, 141, 60, 0.5); color: #fde68a; font-family: 'Cinzel', serif; font-size: 0.74rem; font-weight: 600; letter-spacing: 0.04em; line-height: 1.2; }
+
+/* the panel: the three rings as the page gives them, the second way to turn them */
+#modal-alignment .alignment-table { display: grid; gap: 6px; margin: 8px 0; }
+#modal-alignment .alignment-row { display: grid; grid-template-columns: 1fr auto; gap: 0 8px; text-align: left; min-height: 48px; padding: 7px 11px; border-radius: 11px; cursor: pointer;
+  border: 1px solid rgba(176, 141, 60, 0.38); background: rgba(12, 22, 46, 0.6); color: #e6ecf8; font-family: 'EB Garamond', Georgia, serif; touch-action: manipulation; }
+#modal-alignment .alignment-row b { font-family: 'Cinzel', serif; font-size: 0.82rem; font-weight: 600; color: #f6dc9a; letter-spacing: 0.03em; }
+#modal-alignment .alignment-row span { grid-column: 1 / -1; font-size: 0.94rem; line-height: 1.25; color: rgba(214, 226, 246, 0.9); }
+#modal-alignment .alignment-row em { grid-row: 1; grid-column: 2; font-style: normal; font-family: 'Cinzel', serif; font-size: 0.64rem; letter-spacing: 0.08em; text-transform: uppercase; color: #9fb2dc; align-self: center; }
+#modal-alignment .alignment-row.is-on { border-color: #9ab8ff; box-shadow: inset 0 0 0 1px rgba(154, 184, 255, 0.5); }
+#modal-alignment .alignment-row.is-true { border-color: #fde68a; background: rgba(60, 48, 16, 0.5); }
+#modal-alignment .alignment-row.is-true em { color: #fde68a; }
+#modal-alignment .alignment-row.is-pinned em { color: #d0d8ea; }
+#modal-alignment .alignment-row.is-his { border-color: rgba(190, 206, 240, 0.7); box-shadow: inset 0 0 14px rgba(120, 150, 220, 0.25); }   /* in his hand */
+#modal-alignment .alignment-row:active { transform: translateY(1px); }
+#modal-alignment .alignment-row:focus-visible { outline: 2px solid #fde68a; outline-offset: 2px; }
+/* three small picks side by side, each with the photograph of what the ring is set with (the printed lines live under Notes) */
+#modal-alignment .alignment-table { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+#modal-alignment .alignment-row { grid-template-columns: 1fr; justify-items: center; text-align: center; gap: 2px; padding: 8px 4px 7px; min-height: 96px; }
+#modal-alignment .alignment-row img { width: 40px; height: 40px; object-fit: contain; filter: drop-shadow(0 2px 4px rgba(0, 0, 0, 0.6)); }
+#modal-alignment .alignment-row span { grid-column: auto; font-size: 0.84rem; line-height: 1.15; }
+#modal-alignment .alignment-row em { grid-row: auto; grid-column: auto; min-height: 1em; }
+#modal-alignment .alignment-row.is-true img { filter: drop-shadow(0 0 8px rgba(253, 230, 138, 0.8)); }
+#modal-alignment .alignment-turns { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 6px; }
+#modal-alignment .alignment-key { min-height: 44px; padding: 0 4px; font-size: 0.82rem; white-space: nowrap; touch-action: manipulation; }
+#modal-alignment .alignment-wide { width: 100%; min-height: 44px; margin-top: 8px; touch-action: manipulation; }
+#modal-alignment .alignment-switch { display: flex; align-items: flex-start; gap: 8px; margin-top: 10px; min-height: 44px; padding: 6px 2px; font-family: 'EB Garamond', Georgia, serif; font-size: 0.94rem; line-height: 1.3; color: rgba(214, 226, 246, 0.9); cursor: pointer; }
+#modal-alignment .alignment-switch input { width: 20px; height: 20px; margin-top: 2px; accent-color: #c9a24a; flex: none; }
+#modal-alignment .monolith-feedback { min-height: 1.2em; margin-top: 8px; font-size: 0.9rem; line-height: 1.4; color: #c8d4ea; }
+#modal-alignment .monolith-feedback:empty { min-height: 0; margin-top: 0; }
+#modal-alignment .monolith-feedback.is-ok { color: #fde68a; }
+#modal-alignment .alignment-page-btn { cursor: pointer; font: inherit; }
+
+/* while the bridge memory itself is missing: white, three lines, and a way back */
+#modal-alignment .alignment-memory { position: absolute; inset: 0; z-index: 9; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 22px; padding: 24px; background: #f4f1ea; opacity: 0; transition: opacity 0.9s ease; }
+#modal-alignment .alignment-memory.is-on { opacity: 1; }
+#modal-alignment .alignment-memory-lines { flex: none; max-width: 520px; text-align: center; }
+#modal-alignment .alignment-memory-lines p { margin: 0 0 14px; font-family: 'EB Garamond', Georgia, serif; font-style: italic; font-size: 1.22rem; line-height: 1.45; color: #2a2620; opacity: 0; animation: alignment-in 1.2s ease forwards; }
+#modal-alignment .alignment-memory-lines p:nth-child(1) { animation-delay: 0.9s; }
+#modal-alignment .alignment-memory-lines p:nth-child(2) { animation-delay: 2.6s; }
+#modal-alignment .alignment-memory-lines p:nth-child(3) { animation-delay: 4.3s; }
+#modal-alignment .alignment-memory-back { flex: none; width: auto; min-height: 44px; padding: 0 18px; background: #1a2238; color: #f6dc9a; border-color: #b08d3c; opacity: 0; animation: alignment-in 1s 5.6s ease forwards; }
+
+/* without WebGL: the terrace's picture, dim, and over it the instrument drawn as a plan that plays the whole room (s31-alignment.js, fDraw) */
+#modal-alignment .alignment-flat { background: #03050c; }
+#modal-alignment .alignment-flat img { opacity: 0.32; }
+#modal-alignment .alignment-flat-plan { position: absolute; inset: 0; width: 100%; height: 100%; display: block; touch-action: none; }
+
+/* the reward: the rings come up, then the lines are drawn through them */
+.alignment-reward .alignment-rw-ring { opacity: 0; animation: alignment-in 0.6s var(--t, 0.6s) ease both; }
+.alignment-reward .alignment-rw-line { stroke-dasharray: 120; stroke-dashoffset: 120; animation: alignment-draw 1.1s var(--t, 1.2s) ease forwards; }
+.alignment-reward .rw-glyphbox { display: grid; grid-template-columns: 1fr 1fr; gap: 8px 12px; justify-items: center; }
+.alignment-reward .rw-glyphbox .rw-label { grid-column: 1 / -1; }
+/* three things come out of this room (the Astrolabe, the mask, the joined discs): side by side in one row, never a second one */
+#modal-alignment .alignment-reward .rw-loot > .drw-relics { grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 8px; }
+#modal-alignment .alignment-reward .rw-loot:has(> .rw-glyphbox .alignment-glyph-two) { grid-template-columns: minmax(0, 1.9fr) minmax(210px, 1fr); }
+#modal-alignment .alignment-reward .drw-relic { padding-left: 6px; padding-right: 6px; min-width: 0; }
+#modal-alignment .alignment-reward .drw-relic img { max-width: 100%; height: auto; max-height: 104px; object-fit: contain; }
+@media (max-width: 520px) { #modal-alignment .alignment-reward .rw-loot:has(> .rw-glyphbox .alignment-glyph-two) { grid-template-columns: minmax(0, 1fr); } }
+@keyframes alignment-draw { to { stroke-dashoffset: 0; } }
+
+@media (max-width: 760px) {
+  #modal-alignment .alignment-readout { font-size: 0.8rem; padding: 5px 10px; bottom: 8px; left: auto; right: 8px; transform: none; max-width: 56%; overflow: hidden; text-overflow: ellipsis; }
+  #modal-alignment .chasm3d-status { max-width: 40%; }
+  #modal-alignment .chasm3d-clock { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; max-width: 100%; }
+  #modal-alignment .alignment-glass { right: 8px; top: 8px; }
+  #modal-alignment .alignment-glass span { display: none; }
+  #modal-alignment .alignment-glass { padding: 5px 6px; }
+  #modal-alignment .alignment-loupe { left: 8px; top: 96px; width: 140px; }
+  #modal-alignment .calm-toast { max-width: calc(100% - 64px); top: 6px; left: 6px; font-size: 0.8rem; line-height: 1.3; padding: 6px 10px; }
+  #modal-alignment .chasm3d-stage:not(.is-cine) .chasm3d-subtitle { bottom: auto; top: 84px; width: max-content; max-width: 94%; font-size: 0.82rem; }
+  #modal-alignment .alignment-card { left: 8px; top: 40%; padding: 6px 10px 6px 6px; gap: 8px; }
+  #modal-alignment .alignment-card img { width: 44px; height: 44px; }
+  #modal-alignment .alignment-card span { font-size: 0.7rem; }
+  #modal-alignment .alignment-memory-lines p { font-size: 1.05rem; }
+}
+@media (prefers-reduced-motion: reduce) {
+  #modal-alignment .alignment-loupe, #modal-alignment .alignment-memory-lines p, #modal-alignment .alignment-memory-back { animation: none; opacity: 1; }
+  #modal-alignment .alignment-memory { transition: none; }
+  #modal-alignment .alignment-glass.is-low { animation: none; box-shadow: 0 0 12px rgba(253, 230, 138, 0.6); }
+  #modal-alignment .alignment-card { transition: none; }
+  .alignment-reward .alignment-rw-ring, .alignment-reward .alignment-rw-line { animation: none; opacity: 1; stroke-dashoffset: 0; }
+}
+/* (11-12) the clear game (clear-ui.css): the Wire strip sits top left, over the snow wall, so the man in the mask and the
+   rings stay clear; the big right/wrong notice stands on the right of the pedestal, clear of the rings and of the loupe,
+   which steps down below two Wire strips */
+@media (min-width: 761px) {
+  #modal-alignment[data-clear-ui] .cu-wire { left: 14px; transform: none; width: min(400px, 40%); }
+  #modal-alignment[data-clear-ui] .calm-toast { left: auto; right: 14px; max-width: min(28%, 260px); text-align: center; }
+  #modal-alignment[data-clear-ui] .calm-toast.is-on { transform: none; }
+  #modal-alignment[data-clear-ui] .alignment-loupe { top: 168px; }
+}
+/* (12-12) on a phone the clear game's pill sat on the foot row, over the count of true rings and the ring's read-out:
+   it stands just above them */
+@media (max-width: 760px) {
+  #modal-alignment[data-clear-ui] .calm-toast { bottom: 44px !important; left: 8px; max-width: calc(100% - 16px); }
+}
+
+/* (15-12, clear instructions) the lesson card: the first time a rule matters the room pauses on it (s31-alignment.js,
+   showLesson): a kicker, a title, a labelled drawing of her situation, numbered steps, one tip and one button. It stands
+   above the Wire strip and the coach marks, and scrolls inside itself on a short screen */
+#modal-alignment .alignment-lesson { z-index: 60; background: rgba(3, 6, 16, 0.86); opacity: 0; transition: opacity 0.3s ease; align-items: flex-start; }
+#modal-alignment .alignment-lesson.is-on { opacity: 1; }
+#modal-alignment .alignment-lesson-card { width: min(100%, 560px); max-width: 560px; padding: 18px 20px 16px; background: linear-gradient(180deg, #111a33, #0a1022); border-color: #b08d3c; color: #e6ecf8; }
+#modal-alignment .alignment-lesson-kicker { font-family: 'Cinzel', serif; font-size: 0.74rem; letter-spacing: 0.1em; text-transform: uppercase; color: #c9a24a; text-align: center; }
+#modal-alignment .alignment-lesson-card h3 { margin: 4px 0 8px; font-family: 'Cinzel', serif; font-size: 1.45rem; line-height: 1.2; text-align: center; color: #fde68a; }
+#modal-alignment .alignment-lesson-pic { margin: 0 auto 10px; max-width: 420px; border-radius: 12px; background: rgba(4, 8, 20, 0.85); border: 1px solid rgba(176, 141, 60, 0.35); }
+#modal-alignment .alignment-lesson-pic svg { display: block; width: 100%; height: auto; }
+#modal-alignment .alignment-lesson-steps { list-style: none; margin: 0; padding: 0; display: grid; gap: 7px; }
+#modal-alignment .alignment-lesson-steps li { display: grid; gap: 1px; padding: 6px 10px 7px; border-radius: 10px; background: rgba(20, 32, 64, 0.55); border: 1px solid rgba(176, 141, 60, 0.22);
+  opacity: 0; animation: alignment-lesson-in 0.4s calc(0.15s + var(--i) * 0.16s) ease both; }
+#modal-alignment .alignment-lesson-steps b { display: flex; align-items: center; gap: 8px; font-family: 'Cinzel', serif; font-size: 0.95rem; font-weight: 600; color: #f6dc9a; line-height: 1.25; }
+#modal-alignment .alignment-lesson-steps b span { flex: none; display: grid; place-items: center; width: 22px; height: 22px; border-radius: 50%; background: #c9a24a; color: #0a1022; font-size: 0.78rem; font-weight: 700; }
+#modal-alignment .alignment-lesson-steps em { font-style: normal; font-family: 'EB Garamond', Georgia, serif; font-size: 1.04rem; line-height: 1.35; color: #dde5f4; padding-left: 30px; }
+#modal-alignment .alignment-lesson-tip { margin: 10px 0 0; font-family: 'EB Garamond', Georgia, serif; font-style: italic; font-size: 0.98rem; line-height: 1.35; color: rgba(214, 226, 246, 0.85); text-align: center; }
+#modal-alignment .alignment-lesson-go { display: block; width: 100%; min-height: 48px; margin-top: 12px; font-size: 1rem; }
+@keyframes alignment-lesson-in { from { opacity: 0; transform: translateY(6px); } to { opacity: 1; transform: none; } }
+/* the drawings */
+#modal-alignment .alignment-lesson-pic .al-l { fill: #e6ecf8; font: 600 11px 'Cinzel', serif; letter-spacing: 0.01em; }
+#modal-alignment .alignment-lesson-pic .al-l.is-big { fill: #fde68a; font-size: 20px; }
+#modal-alignment .alignment-lesson-pic .al-l.is-ok { fill: #8fd18a; font-size: 10.5px; }
+#modal-alignment .alignment-lesson-pic .al-l.is-box { fill: #fde68a; font-size: 11px; }
+#modal-alignment .alignment-lesson-pic .al-n { fill: #c9a24a; }
+#modal-alignment .alignment-lesson-pic .al-nt { fill: #0a1022; font: 700 10px 'Cinzel', serif; }
+#modal-alignment .alignment-lesson-pic .al-st { stroke: #d4a853; stroke-width: 1.6; fill: none; stroke-linecap: round; }
+#modal-alignment .alignment-lesson-pic .is-faint { opacity: 0.3; }
+#modal-alignment .alignment-lesson-pic .al-bob { fill: #fde68a; stroke: #8a6220; stroke-width: 1.2; }
+#modal-alignment .alignment-lesson-pic .al-glow { fill: #fde68a; opacity: 0.9; filter: drop-shadow(0 0 6px #fde68a); }
+#modal-alignment .alignment-lesson-pic .al-rg { fill: none; stroke: #8a7038; stroke-width: 9; opacity: 0.7; }
+#modal-alignment .alignment-lesson-pic ellipse.al-rg { stroke-width: 2.4; stroke: #d4a853; }
+#modal-alignment .alignment-lesson-pic .al-rg.is-ok { stroke: #5f9a62; opacity: 0.85; }
+#modal-alignment .alignment-lesson-pic .al-rg.is-hi { stroke: #e8c26a; opacity: 1; }
+#modal-alignment .alignment-lesson-pic .al-rg.is-lit { stroke: #fde68a; opacity: 1; filter: drop-shadow(0 0 4px rgba(253, 230, 138, 0.8)); }
+#modal-alignment .alignment-lesson-pic .al-mk { fill: #fff3c4; stroke: #8a6220; stroke-width: 1; }
+#modal-alignment .alignment-lesson-pic .al-mk.is-dim { opacity: 0.55; }
+#modal-alignment .alignment-lesson-pic .al-arw { fill: none; stroke: #fde68a; stroke-width: 2; }
+#modal-alignment .alignment-lesson-pic .al-arw.is-dash { stroke-dasharray: 5 4; }
+#modal-alignment .alignment-lesson-pic .al-arw.is-red { stroke: #f0a58a; }
+#modal-alignment .alignment-lesson-pic .al-lead { fill: none; stroke: rgba(230, 236, 248, 0.55); stroke-width: 1; }
+#modal-alignment .alignment-lesson-pic .al-box { fill: rgba(8, 12, 24, 0.9); stroke: #fde68a; stroke-width: 1.2; }
+#modal-alignment .alignment-lesson-pic .al-sand { fill: rgba(60, 70, 100, 0.6); stroke: #b08d3c; stroke-width: 1; }
+#modal-alignment .alignment-lesson-pic .al-sandk { fill: #e8c880; }
+#modal-alignment .alignment-lesson-pic .al-lightk { fill: #fff3c4; filter: drop-shadow(0 0 4px rgba(253, 230, 138, 0.9)); }
+#modal-alignment .alignment-lesson-pic .al-pin line { stroke: #c9d2e2; stroke-width: 4; stroke-linecap: round; }
+#modal-alignment .alignment-lesson-pic .al-pin circle { fill: #8d96a8; stroke: #dfe8ff; stroke-width: 1.2; }
+#modal-alignment .alignment-lesson-pic .al-frost { fill: rgba(207, 224, 244, 0.22); stroke: rgba(207, 224, 244, 0.6); stroke-width: 1.2; }
+#modal-alignment .alignment-lesson-pic .al-line { stroke: #fff3c4; stroke-width: 2.4; fill: none; filter: drop-shadow(0 0 4px rgba(255, 236, 170, 0.9)); }
+#modal-alignment .alignment-lesson-pic .al-line.is-dash { stroke-dasharray: 6 5; }
+#modal-alignment .alignment-lesson-pic .al-light { fill: #fde68a; filter: drop-shadow(0 0 6px #fde68a); }
+@media (max-width: 760px) {
+  #modal-alignment .alignment-lesson { padding: 10px; }
+  #modal-alignment .alignment-lesson-card { padding: 14px 14px 12px; }
+  #modal-alignment .alignment-lesson-card h3 { font-size: 1.2rem; }
+  #modal-alignment .alignment-lesson-steps em { font-size: 0.98rem; padding-left: 0; }
+  #modal-alignment .alignment-lesson-steps b { font-size: 0.88rem; }
+}
+@media (prefers-reduced-motion: reduce) {
+  #modal-alignment .alignment-lesson { transition: none; opacity: 1; }
+  #modal-alignment .alignment-lesson-steps li { animation: none; opacity: 1; }
+}
