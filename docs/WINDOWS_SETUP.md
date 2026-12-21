@@ -3,6 +3,11 @@
 Decisión del 21-12-2026: el juego nuevo se hará en **Godot 4** (3D, GDScript), con Blender para los modelos. Nada de esto está
 instalado ni revisado todavía: es la lista de lo que hay que hacer en la primera sesión en el PC.
 
+## 0. Premisa (21-12-2026)
+El juego es solo para el Operador y no se vende (no hay decisión sobre ello). Hunyuan3D se usa igualmente. Las licencias no comerciales
+no bloquean nada, pero conviene apuntar de qué herramienta y de qué día sale cada recurso generado, por si algún día se vende.
+Hasta que el PC esté configurado y listo, no se hace diseño ni planes.
+
 ## 1. Programas
 Git, GitHub CLI (`gh auth login`), Node LTS, Python 3, `uv`, Godot 4 (estable), Blender (estable), Claude Code y Antigravity.
 
@@ -32,3 +37,27 @@ No guardarlas nunca en el repositorio, que es público.
 
 ## 6. Primer hito
 Un proyecto Godot vacío dentro del repositorio con una escena 3D mínima, Blender conectado y un modelo exportado a Godot.
+
+## 7. El PC (a confirmar)
+Tarjeta NVIDIA de 8 GB de VRAM, probablemente una RTX 4060 Ti (Administrador de tareas, Rendimiento, GPU).
+- **Cabe en local:** Godot 4, Blender, Hunyuan3D-2mini solo para la forma (modo de poca memoria, unos 6 GB), TripoSR (~6 GB),
+  Qwen3-TTS 1.7B (~4 GB), ACE-Step 1.5 (se adapta a la memoria; 6 GB es viable) y SDXL en ComfyUI (10–20 s por imagen).
+- **No cabe:** TRELLIS.2 (24 GB), Hunyuan3D 2.1 completo (10–29 GB), texturas de Hunyuan3D (12 GB o más) y FLUX (lento, solo comprimido).
+- Cifras de fuentes de terceros: confirmar en las páginas oficiales antes de depender de ellas.
+
+## 8. Colab como GPU en la nube (idea de un reel, comprobada)
+- Existe el conector oficial `googlecolab/colab-mcp` (Google, abril de 2026), compatible con Claude Code. Solo admite un cliente a la vez.
+- Google AI Pro incluiría unas 200 unidades de cómputo al mes (cifra de blogs, sin verificar). La GPU de 96 GB (G4, RTX PRO 6000) gasta unas
+  10 unidades por hora: unas 20 horas al mes. La disponibilidad es dinámica: suelen dar T4 o L4 (24 GB, que ya cubre TRELLIS.2).
+- Útil para trabajos por lotes que no caben en 8 GB. Hay que comprobar en la cuenta cuántas unidades hay y qué tarjetas toca,
+  leer los términos de Colab y revisar el conector antes de instalarlo (`sogna-core:incorporar`).
+
+## 9. Pendiente de la sesión conjunta (en este orden)
+1. Supabase de la Orden: crear el proyecto `TheEclipseOrder.TTT` (eu-west-1) e invitar a la cuenta personal como Owner.
+2. Mover el proyecto de Silvia a esa organización (Settings, General, Transfer project) y comprobar que su web sigue guardando.
+3. Reconectar el conector de Supabase de Claude con la cuenta de la Orden; aplicar el esquema `supabase/migrations/20261020000000_eclipse_cloud_save.sql`,
+   rellenar `web/hub/js/cloud-config.js` y el marcador `PROJECT_REF_PENDING` de `web/_headers`.
+4. Cloudflare (cuenta de la Orden): proyecto nuevo con `wrangler deploy`, solo cuando haya algo que mostrar. `wrangler pages project create`
+   publica `web/` por sorpresa: no usarlo.
+5. GitHub: lo que corresponda (el repositorio de Silvia ya es privado; este sigue público).
+6. Configurar el PC: programas, Claude Code (plugins, habilidades, servidores MCP) y Antigravity (`.agents/mcp_config.json`, habilidades, `GEMINI.md`).
