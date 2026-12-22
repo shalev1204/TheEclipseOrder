@@ -11,10 +11,23 @@ Hasta que el PC esté configurado y listo, no se hace diseño ni planes.
 ## 1. Programas
 Git, GitHub CLI (`gh auth login`), Node LTS, Python 3, `uv`, Godot 4 (estable), Blender (estable), Claude Code y Antigravity.
 
+`scripts/windows/setup.ps1` los instala con winget, clona el repositorio en `Proyectos\TheEclipseOrder` (carpeta del usuario) y dice qué
+tarjeta gráfica hay. Escrito el 22-12-2026 en el Mac y **sin probar en Windows**. En PowerShell, desde cualquier carpeta:
+
+```powershell
+irm https://raw.githubusercontent.com/shalev1204/TheEclipseOrder/main/scripts/windows/setup.ps1 -OutFile "$env:TEMP\teo-setup.ps1"
+powershell -ExecutionPolicy Bypass -File "$env:TEMP\teo-setup.ps1" -Check
+powershell -ExecutionPolicy Bypass -File "$env:TEMP\teo-setup.ps1"
+```
+
+La segunda línea solo informa; la tercera instala. No inicia sesión en nada ni guarda claves. Claude Code instalado con winget no se
+actualiza solo: `winget upgrade Anthropic.ClaudeCode`.
+
 ## 2. Código
-- Clonar `shalev1204/TheEclipseOrder`.
+- Clonar `shalev1204/TheEclipseOrder` (lo hace el script).
 - Copiar aparte la carpeta `scratch/` del Mac (unos 3,9 GB: ilustraciones, grabados, capturas); no viaja con git.
-- Reescribir `CLAUDE.md`, `AGENTS.md` y `GEMINI.md`: todavía hablan del regalo de Silvia.
+  Lleva material personal: `.gitignore` la excluye porque el repositorio es público.
+- Hecho (22-12-2026): `AGENTS.md` tiene las reglas del juego nuevo; `CLAUDE.md` y `GEMINI.md` remiten a él.
 
 ## 3. Herramientas candidatas (revisar cada una antes de instalar, fijando la versión exacta)
 | Herramienta | Para qué | Licencia | Última actividad (21-12) |

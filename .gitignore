@@ -70,6 +70,9 @@ scratch/**/shots/
 # Sheet verifier pictures (scripts/journal/verify_sheets.py)
 journal/verify/
 
+# Working material copied from the original game: it holds personal files and this repo is public
+/scratch/
+
 # Scratch & temporary root test scripts/artifacts
 /test_*.py
 /test_*.png

@@ -7,4 +7,4 @@ in 2026. Silvia's original game stays frozen in its own private repository; this
 bibles are in `docs/`, and the cloud save uses this project's own Supabase project (`TheEclipseOrder`, separate from
 Silvia's; its address and public key are in `web/hub/js/cloud-config.js`).
 
-The rules of the original project (`CLAUDE.md`, `AGENTS.md`) still describe Silvia's game and will be rewritten for this one.
+The new game will be built with Godot 4. The working rules for every agent are in `AGENTS.md`.
