@@ -44,8 +44,8 @@ actualiza solo: `winget upgrade Anthropic.ClaudeCode`.
 e intentaría instalarlos aunque ya haya otra copia. Lo que falte se instala suelto: `winget install --id <Id> --exact --source winget`.
 
 ## 2. Código
-- Hecho (22-12-2026): `shalev1204/TheEclipseOrder` clonado en `Proyectos\TheEclipseOrder`. Las sesiones se abren en esa carpeta, para que
-  se carguen las reglas.
+- Hecho (22-12-2026): `shalev1204/TheEclipseOrder` está en `C:\Proyectos\TheEclipseOrder`, junto a los demás proyectos del PC, y no en la
+  carpeta del usuario que usa el script por defecto (se cambia con `-Folder`). Las sesiones se abren ahí, para que se carguen las reglas.
 - Hecho (22-12-2026): `scratch/` copiada del Mac por la red local (ilustraciones, grabados, capturas): 8.232 ficheros y 4.126.864.741 bytes,
   iguales en los dos equipos. No viaja con git: los cambios posteriores en un equipo no llegan al otro.
   Lleva material personal: `.gitignore` la excluye porque el repositorio es público.
