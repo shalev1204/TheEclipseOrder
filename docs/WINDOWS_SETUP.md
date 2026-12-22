@@ -53,10 +53,10 @@ Tarjeta NVIDIA de 8 GB de VRAM, probablemente una RTX 4060 Ti (Administrador de 
   leer los términos de Colab y revisar el conector antes de instalarlo (`sogna-core:incorporar`).
 
 ## 9. Pendiente de la sesión conjunta (en este orden)
-1. Supabase de la Orden: crear el proyecto `TheEclipseOrder` (eu-west-1) e invitar a la cuenta personal como Owner.
-2. Mover el proyecto de Silvia a esa organización (Settings, General, Transfer project) y comprobar que su web sigue guardando.
-3. Reconectar el conector de Supabase de Claude con la cuenta de la Orden; aplicar el esquema `supabase/migrations/20261020000000_eclipse_cloud_save.sql`,
-   rellenar `web/hub/js/cloud-config.js` y el marcador `PROJECT_REF_PENDING` de `web/_headers`.
+1. Hecho (21-12-2026): proyecto `TheEclipseOrder` (eu-west-1) creado en la cuenta de Supabase de la Orden.
+2. Hecho (21-12-2026): proyecto de Silvia movido a esa organización, con los datos y la web comprobados.
+3. Hecho (22-12-2026): esquema aplicado, `web/hub/js/cloud-config.js` y `web/_headers` rellenados. El conector de Supabase de Claude
+   no se reconecta de momento: se trabaja por el navegador.
 4. Cloudflare (cuenta de la Orden): proyecto nuevo con `wrangler deploy`, solo cuando haya algo que mostrar. `wrangler pages project create`
    publica `web/` por sorpresa: no usarlo.
 5. GitHub: lo que corresponda (el repositorio de Silvia ya es privado; este sigue público).
