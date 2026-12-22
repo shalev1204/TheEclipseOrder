@@ -1,7 +1,9 @@
 # Configuración de Windows para TheEclipseOrder
 
-Decisión del 21-12-2026: el juego nuevo se hará en **Godot 4** (3D, GDScript), con Blender para los modelos. Nada de esto está
-instalado ni revisado todavía: es la lista de lo que hay que hacer en la primera sesión en el PC.
+Decisión del 21-12-2026: el juego nuevo se hará en **Godot 4** (3D, GDScript), con Blender para los modelos.
+
+**Estado (22-12-2026):** los programas están instalados, el repositorio clonado y `scratch/` copiada. Siguen pendientes las herramientas
+candidatas (3), la configuración de Antigravity y Claude Code (4), las claves (5) y el primer hito (6).
 
 ## 0. Premisa (21-12-2026)
 El juego es solo para el Operador y no se vende (no hay decisión sobre ello). Hunyuan3D se usa igualmente. Las licencias no comerciales
@@ -11,8 +13,23 @@ Hasta que el PC esté configurado y listo, no se hace diseño ni planes.
 ## 1. Programas
 Git, GitHub CLI (`gh auth login`), Node LTS, Python 3, `uv`, Godot 4 (estable), Blender (estable), Claude Code y Antigravity.
 
+Versiones comprobadas en el PC el 22-12-2026:
+
+| Programa | Versión | Nota |
+|---|---|---|
+| Git | 2.53.0 | |
+| GitHub CLI | 2.96.0 | Sesión iniciada y `gh auth setup-git` hecho |
+| Node | 24.14.1 | |
+| Python | 3.14.3 y 3.12.10 | `python` y `py` abren la 3.14 |
+| `uv` | 0.14.0 | |
+| Godot | 4.8 estable | La orden es `Godot_v4.8-stable_win64`: winget no pudo crear el alias `godot` sin permisos de administrador |
+| Blender | 5.3.1 | No está en el PATH: `C:\Program Files\Blender Foundation\Blender 5.3\blender.exe` |
+| Claude Code | 2.1.146 | No se instaló con winget |
+| Antigravity | 2.38.0 | |
+
 `scripts/windows/setup.ps1` los instala con winget, clona el repositorio en `Proyectos\TheEclipseOrder` (carpeta del usuario) y dice qué
-tarjeta gráfica hay. Escrito el 22-12-2026 en el Mac y **sin probar en Windows**. En PowerShell, desde cualquier carpeta:
+tarjeta gráfica hay. Escrito el 22-12-2026 en el Mac. En Windows solo se ha probado `-Check`, que funciona; la instalación
+completa sigue sin probar. En PowerShell, desde cualquier carpeta:
 
 ```powershell
 irm https://raw.githubusercontent.com/shalev1204/TheEclipseOrder/main/scripts/windows/setup.ps1 -OutFile "$env:TEMP\teo-setup.ps1"
@@ -23,9 +40,14 @@ powershell -ExecutionPolicy Bypass -File "$env:TEMP\teo-setup.ps1"
 La segunda línea solo informa; la tercera instala. No inicia sesión en nada ni guarda claves. Claude Code instalado con winget no se
 actualiza solo: `winget upgrade Anthropic.ClaudeCode`.
 
+**En este PC no ejecute la tercera línea:** el script solo reconoce lo que ve winget, así que da por ausentes Node, Python 3.13 y Claude Code
+e intentaría instalarlos aunque ya haya otra copia. Lo que falte se instala suelto: `winget install --id <Id> --exact --source winget`.
+
 ## 2. Código
-- Clonar `shalev1204/TheEclipseOrder` (lo hace el script).
-- Copiar aparte la carpeta `scratch/` del Mac (unos 3,9 GB: ilustraciones, grabados, capturas); no viaja con git.
+- Hecho (22-12-2026): `shalev1204/TheEclipseOrder` clonado en `Proyectos\TheEclipseOrder`. Las sesiones se abren en esa carpeta, para que
+  se carguen las reglas.
+- Hecho (22-12-2026): `scratch/` copiada del Mac por la red local (ilustraciones, grabados, capturas): 8.232 ficheros y 4.126.864.741 bytes,
+  iguales en los dos equipos. No viaja con git: los cambios posteriores en un equipo no llegan al otro.
   Lleva material personal: `.gitignore` la excluye porque el repositorio es público.
 - Hecho (22-12-2026): `AGENTS.md` tiene las reglas del juego nuevo; `CLAUDE.md` y `GEMINI.md` remiten a él.
 
@@ -51,8 +73,8 @@ No guardarlas nunca en el repositorio, que es público.
 ## 6. Primer hito
 Un proyecto Godot vacío dentro del repositorio con una escena 3D mínima, Blender conectado y un modelo exportado a Godot.
 
-## 7. El PC (a confirmar)
-Tarjeta NVIDIA de 8 GB de VRAM, probablemente una RTX 4060 Ti (Administrador de tareas, Rendimiento, GPU).
+## 7. El PC (comprobado el 22-12-2026)
+NVIDIA GeForce RTX 4060 Ti con 8 GB de VRAM (controlador 616.56) y 31 GB de RAM. Lo que sigue es una estimación; no se ha probado en el PC.
 - **Cabe en local:** Godot 4, Blender, Hunyuan3D-2mini solo para la forma (modo de poca memoria, unos 6 GB), TripoSR (~6 GB),
   Qwen3-TTS 1.7B (~4 GB), ACE-Step 1.5 (se adapta a la memoria; 6 GB es viable) y SDXL en ComfyUI (10–20 s por imagen).
 - **No cabe:** TRELLIS.2 (24 GB), Hunyuan3D 2.1 completo (10–29 GB), texturas de Hunyuan3D (12 GB o más) y FLUX (lento, solo comprimido).
@@ -73,4 +95,5 @@ Tarjeta NVIDIA de 8 GB de VRAM, probablemente una RTX 4060 Ti (Administrador de 
 4. Cloudflare (cuenta de la Orden): proyecto nuevo con `wrangler deploy`, solo cuando haya algo que mostrar. `wrangler pages project create`
    publica `web/` por sorpresa: no usarlo.
 5. GitHub: lo que corresponda (el repositorio de Silvia ya es privado; este sigue público).
-6. Configurar el PC: programas, Claude Code (plugins, habilidades, servidores MCP) y Antigravity (`.agents/mcp_config.json`, habilidades, `GEMINI.md`).
+6. Configurar el PC. Hecho (22-12-2026): programas, repositorio y `scratch/`. Falta: Claude Code (plugins, habilidades, servidores MCP) y
+   Antigravity (`.agents/mcp_config.json`, habilidades, `GEMINI.md`).
