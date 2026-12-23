@@ -54,3 +54,41 @@ Derechos de autor: se protege la historia, el código y lo retocado a mano; el a
 ## Qué reutilizar del juego de Silvia
 Casi directo: biblia de historia, lógica de los puzles, diálogos del Wire (revisando el tono). Rehacer: todo el código de Three.js y la interfaz web.
 Fuera: lo personal del regalo. Revisar antes de reutilizar las imágenes y la música generadas (licencia, calidad, declaración en Steam).
+
+## Publicaciones de Instagram (leídas el 23-12-2026)
+Guardadas a petición del Operador. Leídas por textos, imágenes y subtítulos, sin escuchar el audio. Son ideas, no un plan del juego.
+
+| Publicación | Qué enseña | Para este juego |
+|---|---|---|
+| [netsin_ai, 9-12](https://www.instagram.com/p/DgvG6T6K7kN/) | Jolt, Terrain3D, Effekseer, Voxel Tools y Recast. Otros cinco sin nombrar | Ver «Bibliotecas» |
+| [noorxai.official, 1-12](https://www.instagram.com/p/DgaQurXBb6q/) | Los mismos cinco | Ver «Bibliotecas» |
+| [many.talks.biz, 7-12](https://www.instagram.com/p/Dgh0T2_KxNa/) | Narrativa en cuatro pasos: algo en juego, gran pregunta, giro y nuevo gancho | Sirve la idea. Sobran su *skill* y Pozy, que publica vídeos |
+| [technology, 6-11](https://www.instagram.com/p/DfYoe3GDUDm/) | Sumiro, juego 3D hecho con IA «en 24 horas» (dato del autor, sin verificar) | Sirve el método; usa Three.js |
+| [gittrend.io, 23-8](https://www.instagram.com/p/DcY6-PRji1y/) | `img2threejs`: de una foto a un modelo 3D escrito en código | Sirve el método; no se instala |
+| [tunestechtips, 23-10](https://www.instagram.com/p/De0cO6lCUrG/) | Claude modela, pinta y anima en Blockbench con un complemento | No encaja: estilo de bloques |
+
+**Bibliotecas:** Jolt ya está activado en `game/`. Terrain3D 1.1.0 (MIT) admite Godot 4.8 y solo interesa si hay grandes exteriores. Effekseer
+puede esperar, porque Godot trae partículas. Voxel Tools no encaja. Recast sobra, porque Godot trae navegación.
+
+**`img2threejs`** (`img2threejs/img2threejs`, 2.5.0, Apache-2.0): produce Three.js, no Godot, y su instalador declara solo macOS y Linux. Sus vías
+para obtener GLB pasan por servicios externos: Hyper3D, Tripo (gasta créditos) o TRELLIS alojado.
+
+**Blockbench** (`jasonjgardner/blockbench-mcp-plugin`, GPL-3.0): solo si algún día se quiere un estilo de bloques. Su código no se ha revisado.
+
+### Método que se puede aprovechar con lo ya instalado
+1. **Una referencia visual única** que mande sobre todo lo demás (Sumiro).
+2. **Imágenes de concepto por lugar** antes de modelarlo, y cuatro vistas de cada personaje (Sumiro).
+3. **Lista de detalles antes de modelar:** remaches, biseles, grabados y desgaste. Cada uno acaba en una pieza o un material (`img2threejs`).
+4. **Modelar por pasadas:** volumen, estructura, forma, material, superficie y luz. En cada una se compara la imagen con la referencia (`img2threejs`).
+5. **Piezas móviles con su eje bien puesto** desde el principio, para puertas, anillos y mecanismos (`img2threejs`).
+6. **Un tramo jugable antes de construir más;** después, jugar, apuntar fallos, corregir y repetir (Sumiro).
+7. **Cada capítulo cierra una pregunta y abre otra** (many.talks.biz).
+
+### Prueba del método (23-12-2026)
+Un astrolabio de latón hecho con Claude Opus 5.6 y Blender 5.3.1, a partir de `web/assets/items/item_astrolabe.png` del juego original.
+- **Resultado:** `game/models/astrolabe.glb`, 36.000 triángulos, con anillos, alidada y plomada que se mueven por separado. Se ve en
+  `game/tests/astrolabe_test.tscn` y la gráfica tarda unos 0,5 ms por fotograma. Es una prueba, no una pieza decidida del juego.
+- **Funciona:** la lista de detalles, las pasadas y los ejes puestos desde el principio.
+- **Por mejorar:** en Godot, el grabado y el cardenillo se ven menos que en la referencia, y el modelo con sus texturas ocupa unos 50 MB.
+- **Aprendido:** el metal necesita un entorno que reflejar (`game/tests/studio.hdr`, generado por código). Las texturas se hornean con Blender
+  sin ventana, porque con ventana se cerró una vez a mitad.
