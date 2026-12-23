@@ -4,7 +4,7 @@ Decisión del 21-12-2026: el juego nuevo se hará en **Godot 4** (3D, GDScript),
 
 **Estado (22-12-2026):** los programas están instalados, el repositorio clonado y `scratch/` copiada. El proyecto de Godot está en `game/` y
 `godot-ai` instalado y probado (3). El servidor de Blender (3) y el primer hito (6) también están hechos. Siguen pendientes
-Antigravity (4) y las claves (5).
+marcar la carpeta como de confianza en Antigravity (4) y la clave de Gemini (5).
 
 ## 0. Premisa (21-12-2026)
 El juego es solo para el Operador y no se vende (no hay decisión sobre ello). Hunyuan3D se usa igualmente. Las licencias no comerciales
@@ -93,9 +93,26 @@ Las bibliotecas de los reels (Jolt Physics, Terrain3D, Effekseer, Voxel Tools, R
 Antigravity lee los servidores MCP de `.agents/mcp_config.json`, las habilidades de carpetas con `SKILL.md` y las reglas de `GEMINI.md`.
 Claude Code usa `.mcp.json`, `CLAUDE.md` y sus plugins. Los dos pueden compartir carpeta si cada uno tiene su configuración.
 
+- Hecho (23-12-2026): `.agents/mcp_config.json` con `godot-ai` y `blender`, en las mismas versiones que `.mcp.json`. Los dos arrancan con esa
+  configuración; no se ha probado dentro de Antigravity.
+- **Falta, y lo hace el Operador:** abrir la carpeta en Antigravity y pulsar **Trust**. Hasta entonces, la aplicación no carga los servidores
+  del proyecto. Si no aparecen después, la alternativa es la configuración global, `~/.gemini/config/mcp_config.json`.
+- **Reglas:** Antigravity carga `AGENTS.md` y `GEMINI.md` por sí solo. Según su documentación, descarta `.agents/rules/user-preferences.md`, del
+  juego anterior, porque no lleva la cabecera que exige.
+- **Habilidades:** el proyecto no tiene ninguna y de momento no la necesita.
+
 ## 5. Claves
-No viajan con git. Hay que volver a configurar en Windows: Gemini, Cloudflare (`wrangler login`) y Supabase.
-No guardarlas nunca en el repositorio, que es público.
+No viajan con git. Supabase, hecho (23-12-2026). Cloudflare, sin conectar a propósito: el juego nuevo aún no tiene web. Falta Gemini.
+
+- **Supabase:** conexión `supabase-juego`, solo en esta carpeta de este PC, limitada con `project_ref` a `TheEclipseOrder`. Comprobado:
+  `get_project_url` devuelve `sscfwtkbrozxvypijqfl` y no hay herramientas para listar proyectos ni organizaciones. Puede escribir y borrar en
+  ese proyecto: solo con orden del Operador.
+- **Conectores generales de claude.ai:** los de Supabase y Cloudflare llegan a toda la cuenta y están prohibidos aquí en
+  `.claude/settings.local.json`, que no va en git. En otro PC hay que repetir las dos cosas.
+- **Wrangler:** no ejecutar `wrangler login` para la Orden en este PC sin separar antes las cuentas. Guarda una sola sesión por usuario de
+  Windows, y la actual es del proyecto Conversor.
+
+No guardar nunca claves en el repositorio, que es público.
 
 ## 6. Primer hito
 Un proyecto Godot vacío dentro del repositorio con una escena 3D mínima, Blender conectado y un modelo exportado a Godot.
@@ -120,10 +137,9 @@ NVIDIA GeForce RTX 4060 Ti con 8 GB de VRAM (controlador 616.56) y 31 GB de RAM.
 ## 9. Pendiente de la sesión conjunta (en este orden)
 1. Hecho (21-12-2026): proyecto `TheEclipseOrder` (eu-west-1) creado en la cuenta de Supabase de la Orden.
 2. Hecho (21-12-2026): proyecto de Silvia movido a esa organización, con los datos y la web comprobados.
-3. Hecho (22-12-2026): esquema aplicado, `web/hub/js/cloud-config.js` y `web/_headers` rellenados. El conector de Supabase de Claude
-   no se reconecta de momento: se trabaja por el navegador.
+3. Hecho (22-12-2026): esquema aplicado, `web/hub/js/cloud-config.js` y `web/_headers` rellenados. Conexión limitada: ver la sección 5.
 4. Cloudflare (cuenta de la Orden): proyecto nuevo con `wrangler deploy`, solo cuando haya algo que mostrar. `wrangler pages project create`
    publica `web/` por sorpresa: no usarlo.
 5. GitHub: lo que corresponda (el repositorio de Silvia ya es privado; este sigue público).
-6. Configurar el PC. Hecho (22-12-2026): programas, repositorio, `scratch/` y `godot-ai` en Claude Code. `blender` también. Falta:
-   Antigravity (`.agents/mcp_config.json`, habilidades, `GEMINI.md`).
+6. Configurar el PC. Hecho (22-12-2026): programas, repositorio, `scratch/` y `godot-ai` en Claude Code. `blender` y la configuración de
+   Antigravity también. Falta: marcar la carpeta como de confianza en Antigravity.

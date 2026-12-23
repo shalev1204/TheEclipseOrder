@@ -8,4 +8,5 @@ Lo imprescindible, por si no llega a leerlo:
 - Commit, push, publicar y borrar: solo con orden textual del Operador.
 - El repositorio es público: ni claves ni datos personales.
 - Respuestas al Operador en español y de usted; textos del juego en inglés.
-- Los servidores MCP de Antigravity se declaran en `.agents/mcp_config.json` (aún no existe).
+- Los servidores MCP de Antigravity se declaran en `.agents/mcp_config.json` (hoy, `godot-ai` y `blender`), con las mismas versiones que
+  `.mcp.json`: si cambia uno, se cambia el otro.
