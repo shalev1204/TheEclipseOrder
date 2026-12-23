@@ -75,6 +75,32 @@ para obtener GLB pasan por servicios externos: Hyper3D, Tripo (gasta créditos) 
 
 **Blockbench** (`jasonjgardner/blockbench-mcp-plugin`, GPL-3.0): solo si algún día se quiere un estilo de bloques. Su código no se ha revisado.
 
+### Catálogo por utilidad (23-12-2026)
+Reúne lo que sale de las seis publicaciones y lo que se encontró al investigarlas. «Puede servir» no es una aprobación: antes de instalar, se revisa.
+
+| Herramienta | Estado | Cuándo o por qué |
+|---|---|---|
+| Jolt | **Ya sirve** | Activado en `game/` |
+| `gdtoolkit` 4.8.0 | **Ya sirve** | Instalado y probado |
+| Método de Sumiro e `img2threejs` | **Ya sirve** | Probado con el astrolabio, salvo conceptos, personajes y tramo jugable |
+| Terrain3D 1.1.0 (MIT) | Puede servir | Si hay grandes exteriores. Declara Godot 4.5 a 4.8 |
+| Dialogue Manager 4.3.0 (MIT) | Puede servir | Al escribir diálogos. Declara Godot 4.6 o posterior |
+| Phantom Camera 0.12.1.1 (MIT) | Puede servir | Si la cámara pide transiciones complejas. Compatibilidad con 4.8 sin confirmar |
+| Effekseer para Godot 1.80.5.1 (MIT) | Puede servir | Si las partículas de Godot no bastan. Su última versión corrige un fallo con 4.7; con 4.8, sin confirmar |
+| `alexmeckes/godot-claude-skills` (MIT) | Puede servir | Guías de sombreadores y escenas. Pensadas para otro servidor MCP, no para `godot-ai` |
+| `Donchitos/Claude-Code-Game-Studios` 1.3.0 (MIT) | Puede servir | 49 agentes y 75 habilidades: mucho para una persona. Su autor dice que la vía de Godot está sin demostrar |
+| `gdUnit4` 6.2.3 y GUT 9.7.1 | Esperar | Ninguno declara Godot 4.8 en su versión estable. Mientras, `godot-ai` trae pruebas |
+| Voxel Tools 1.7 (MIT) | Descartado | Mundos excavables. Esa versión es un Godot propio basado en 4.7 |
+| Recast | Descartado | Godot ya trae navegación |
+| `img2threejs`, como programa | Descartado | Produce Three.js |
+| `lovisdotio/video-to-game` | Descartado como programa | Produce Three.js y usa fal, de pago. Sirve su forma de comprobar |
+| Blockbench y su complemento | Descartado | Estilo de bloques |
+| Story Loop y Pozy | Descartado | La idea ya está apuntada; Pozy publica vídeos |
+| Flux, GPT Image y Tripo | Descartado | No entran en las suscripciones que hay |
+
+**Sin averiguar:** los cinco repositorios que netsin_ai no nombra (texturas, animación de personajes, modelos más rápidos, terreno procedural y motor
+propio), porque pide un comentario público. Tampoco se ha leído el hilo original de Sumiro en X, sino sus capturas.
+
 ### Método que se puede aprovechar con lo ya instalado
 1. **Una referencia visual única** que mande sobre todo lo demás (Sumiro).
 2. **Imágenes de concepto por lugar** antes de modelarlo, y cuatro vistas de cada personaje (Sumiro).
@@ -83,6 +109,9 @@ para obtener GLB pasan por servicios externos: Hyper3D, Tripo (gasta créditos) 
 5. **Piezas móviles con su eje bien puesto** desde el principio, para puertas, anillos y mecanismos (`img2threejs`).
 6. **Un tramo jugable antes de construir más;** después, jugar, apuntar fallos, corregir y repetir (Sumiro).
 7. **Cada capítulo cierra una pregunta y abre otra** (many.talks.biz).
+8. **Separar lo observado de lo inventado** al partir de una referencia, y comprobar aparte el aspecto y el funcionamiento (`video-to-game`, el
+   proyecto que inspiró Sumiro; leído en un artículo, no en su código).
+9. **Probar con mandos reales,** no cambiando valores por dentro, e incluir el fallo y el reinicio (`video-to-game`).
 
 ### Prueba del método (23-12-2026)
 Un astrolabio de latón hecho con Claude Opus 5.6 y Blender 5.3.1, a partir de `web/assets/items/item_astrolabe.png` del juego original.
