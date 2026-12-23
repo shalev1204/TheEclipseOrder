@@ -58,6 +58,7 @@ e intentaría instalarlos aunque ya haya otra copia. Lo que falte se instala sue
 | `hi-godot/godot-ai` | Servidor MCP de Godot (declara Claude Code y Antigravity). **Instalado: 4.6.2** | MIT | 20-12-2026 |
 | `lab/blender_mcp` (projects.blender.org) | Servidor MCP oficial de Blender Lab. **Instalado: 1.0.3** | GPL-3.0 | 29-9-2026 |
 | `ahujasid/mcp-for-blender` (antes `blender-mcp`) | **Descartado** el 22-12-2026 a favor del oficial | GPL-3.0 | 16-12-2026 |
+| `Scony/godot-gdscript-toolkit` | Revisar y dar formato al código GDScript. **Instalado: 4.8.0** | MIT | 13-12-2026 |
 | `Donchitos/Claude-Code-Game-Studios` | Plantilla de agentes y comandos para juegos | MIT | 9-11-2026 |
 | `Coding-Solo/godot-mcp` | Otro servidor de Godot | MIT | 16-4-2026 (parado) |
 
@@ -88,6 +89,13 @@ Las bibliotecas de los reels (Jolt Physics, Terrain3D, Effekseer, Voxel Tools, R
 - **Herramientas `_for_cli`:** no usarlas; en Windows hay avisos de que se quedan colgadas (`lab/blender_mcp#82`). No se han probado.
 - **Primera vez en otro PC:** la descarga tardó un minuto y medio, y puede agotar la espera de Claude Code. Después arranca en unos 2 segundos.
 - **Prueba:** 26 herramientas; se creó un modelo, se exportó a `game/models/test_model.glb` y Godot lo muestra en `main.tscn`.
+
+### `gdtoolkit` 4.8.0 (aprobado e instalado el 23-12-2026)
+- **Revisión:** el paquete de PyPI es igual al código de la versión 4.8.0; sin conexiones ni telemetría en lo leído. No se leyó el código de sus
+  dependencias. SHA-256 del paquete: `b11d8fe5549d1b31361e323d51d5a5bb359010c12f3a3472c3c838fb0eee90fb`.
+- **Instalación:** `uv tool install gdtoolkit==4.8.0 --exclude-newer 2026-12-14T00:00:00Z --no-build`. Queda aislado y no viaja con git.
+- **Riesgo:** un fichero `gdlintrc` o `gdformatrc`, en la carpeta o en las superiores, puede ejecutar código. No aceptar uno ajeno sin leerlo.
+- **Prueba:** `gdlint` y `gdformat` dan por bueno un script que Godot 4.8 también acepta, y detectan los errores de otros dos.
 
 ## 4. Antigravity y Claude Code sobre la misma carpeta
 Antigravity lee los servidores MCP de `.agents/mcp_config.json`, las habilidades de carpetas con `SKILL.md` y las reglas de `GEMINI.md`.

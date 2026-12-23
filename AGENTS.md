@@ -54,7 +54,8 @@ Si contradicen a este fichero, prevalece este.
 
 ## Cómo se trabaja
 - Cambios mínimos y con motivo. Lea el código y quién lo usa antes de tocarlo. Sin dependencias nuevas si lo que hay ya lo cubre.
-- Código de Godot en **GDScript**.
+- Código de Godot en **GDScript**. Al cambiarlo, pase `gdlint` y `gdformat --check` a esos ficheros, nunca a `game/addons/`; `gdformat` sin `--check`
+  los reescribe.
 - Nada está hecho sin prueba: diga qué orden ejecutó y qué salió. Si no pudo comprobarlo, dígalo.
 - Al cambiar textos o documentos: `python scripts/audit/lint_lore_and_vocabulary.py`. Al cambiar `web/`: `python scripts/web/offline_list.py`.
   (En Mac y Linux, `python3`.)
@@ -65,8 +66,8 @@ Si contradicen a este fichero, prevalece este.
 ## Herramientas de terceros
 Antes de instalar un servidor MCP, un plugin, un addon o un repositorio ajeno: revise su origen y su código, fije la versión exacta y
 pida el visto bueno del Operador. Las candidatas están en `docs/WINDOWS_SETUP.md`. Aprobadas el
-22-12-2026: `godot-ai` 4.6.2 y el servidor oficial de Blender Lab 1.0.3. Pasar a otra versión exige otra revisión: no pulse **Update** en
-el panel de Godot AI.
+22-12-2026: `godot-ai` 4.6.2 y el servidor oficial de Blender Lab 1.0.3; el 23-12-2026, `gdtoolkit` 4.8.0.
+Pasar a otra versión exige otra revisión: no pulse **Update** en el panel de Godot AI.
 
 Con `godot-ai`: abra Godot desde el menú Inicio antes de usar Claude, y no edite a mano una escena abierta en el editor, porque al guardarla
 desde la herramienta se pierden sin aviso los cambios hechos fuera.
