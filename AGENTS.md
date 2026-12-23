@@ -11,6 +11,9 @@ regaló en 2026. Se trabaja en un PC con Windows, con Claude Code y Antigravity.
 - **Estado:** el proyecto de Godot existe en `game/`, con una escena de prueba y sin nada del juego. Hasta que el PC esté
   configurado no se hacen planes ni diseño del juego: lo que toca es [docs/WINDOWS_SETUP.md](docs/WINDOWS_SETUP.md).
 - **El juego original está cerrado** y vive en su propio repositorio privado, su web y su proyecto de Supabase. No se toca desde aquí.
+- **Los dos juegos comparten cuentas, no recursos.** Este usa solo el proyecto de Supabase `TheEclipseOrder` (`sscfwtkbrozxvypijqfl`). El otro
+  proyecto de esa organización y la web `the-eclipse-order.pages.dev` son del original: no se consultan, no se cambian y no se publica en
+  ellos. No ejecute aquí el `wrangler pages deploy web` que citan los scripts heredados; la web de este juego, si la hay, llevará otro nombre.
 
 ## Trato
 - Con el Operador, en español y de usted, directo y sin marketing. Distinga lo comprobado de lo supuesto.
