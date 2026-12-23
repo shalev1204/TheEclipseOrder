@@ -1,0 +1,4 @@
+# Godot editor cache, rebuilt on opening the project
+.godot/
+# Backups of the godot_ai updater
+addons/.godot_ai_update/

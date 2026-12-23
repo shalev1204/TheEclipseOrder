@@ -2,8 +2,9 @@
 
 Decisión del 21-12-2026: el juego nuevo se hará en **Godot 4** (3D, GDScript), con Blender para los modelos.
 
-**Estado (22-12-2026):** los programas están instalados, el repositorio clonado y `scratch/` copiada. Siguen pendientes las herramientas
-candidatas (3), la configuración de Antigravity y Claude Code (4), las claves (5) y el primer hito (6).
+**Estado (22-12-2026):** los programas están instalados, el repositorio clonado y `scratch/` copiada. El proyecto de Godot está en `game/` y
+`godot-ai` instalado y probado (3). El servidor de Blender (3) y el primer hito (6) también están hechos. Siguen pendientes
+Antigravity (4) y las claves (5).
 
 ## 0. Premisa (21-12-2026)
 El juego es solo para el Operador y no se vende (no hay decisión sobre ello). Hunyuan3D se usa igualmente. Las licencias no comerciales
@@ -54,13 +55,39 @@ e intentaría instalarlos aunque ya haya otra copia. Lo que falte se instala sue
 ## 3. Herramientas candidatas (revisar cada una antes de instalar, fijando la versión exacta)
 | Herramienta | Para qué | Licencia | Última actividad (21-12) |
 |---|---|---|---|
-| `hi-godot/godot-ai` | Servidor MCP de Godot (declara Claude Code y Antigravity) | MIT | 20-12-2026 |
-| `ahujasid/mcp-for-blender` (antes `blender-mcp`) | Claude controla Blender; ejecuta Python dentro de Blender | GPL-3.0 | 16-12-2026 |
+| `hi-godot/godot-ai` | Servidor MCP de Godot (declara Claude Code y Antigravity). **Instalado: 4.6.2** | MIT | 20-12-2026 |
+| `lab/blender_mcp` (projects.blender.org) | Servidor MCP oficial de Blender Lab. **Instalado: 1.0.3** | GPL-3.0 | 29-9-2026 |
+| `ahujasid/mcp-for-blender` (antes `blender-mcp`) | **Descartado** el 22-12-2026 a favor del oficial | GPL-3.0 | 16-12-2026 |
 | `Donchitos/Claude-Code-Game-Studios` | Plantilla de agentes y comandos para juegos | MIT | 9-11-2026 |
 | `Coding-Solo/godot-mcp` | Otro servidor de Godot | MIT | 16-4-2026 (parado) |
 
 Notas: la licencia GPL de la herramienta de Blender no afecta a lo que se crea con ella, pero **no se copia su código dentro del juego**.
 Las bibliotecas de los reels (Jolt Physics, Terrain3D, Effekseer, Voxel Tools, Recast Navigation) son para Godot y se evalúan una a una.
+
+### `godot-ai` 4.6.2 (aprobado e instalado el 22-12-2026)
+- **Revisión:** firma válida; el complemento y el paquete de Python coinciden con el código de la versión 4.6.2. Se leyeron las partes
+  sensibles, no las 90.000 líneas ni sus dependencias. Puede ejecutar código con los permisos del usuario.
+- **Origen:** `godot-ai-v4-plugin.zip` de la versión 4.6.2 en GitHub, SHA-256
+  `3b47ea425873a76de25b67d1920913290d5ac59dafdf6a3f84046e53d436b9b3`.
+- **Ajustes que no viajan con git:** variable de usuario `GODOT_AI_DISABLE_TELEMETRY=true` y, en los ajustes del editor de Godot,
+  `godot_ai/telemetry_enabled` y `godot_ai/auto_reconfigure_clients` en `false`, `godot_ai/mcp_client_scope` en `project` y
+  `vision_routing/enabled` en `false` (si se activara con Gemini, enviaría capturas usando `GOOGLE_API_KEY`).
+- **Con la app de escritorio de Claude:** `%LOCALAPPDATA%\godot-ai` tiene que existir antes de que Claude arranque el servidor, y Godot se
+  abre desde el menú Inicio. Si no, la conexión puede fallar (`hi-godot/godot-ai#1432`, sin resolver a 22-12-2026).
+- **Prueba:** con el editor abierto, una conexión con la orden de `.mcp.json` vio 47 herramientas y leyó los nodos de `main.tscn`.
+  El 23-12-2026, `godot-ai` y `blender` respondieron ya cargados en una sesión de Claude Code, con Godot abierto después de Claude.
+
+### Blender Lab MCP 1.0.3 (aprobado e instalado el 22-12-2026)
+- **Por qué este:** es el oficial, más pequeño y sin telemetría en el código leído. `mcp-for-blender` 2.7.0 trae telemetría activada, muchos
+  servicios externos y un fallo abierto en su modo seguro (`ahujasid/mcp-for-blender#447`).
+- **Origen:** `mcp-1.0.3.zip`, SHA-256 `a7a9da816192502e5a0a202a396444e266b47d8fc4f74ad4698048bd43040707`, igual a su código. El servidor se
+  toma del commit `2cea8d566dde07fbac28a61d698909d69724e853`; `.mcp.json` limita sus dependencias a lo publicado antes del 22-12-2026.
+- **Uso:** `powershell -ExecutionPolicy Bypass -File scripts\windows\blender-mcp.ps1` abre Blender con el servidor en marcha. El arranque
+  automático y el acceso en línea de Blender quedan desactivados; el lanzador permite el acceso solo mientras esa ventana está abierta.
+- **Riesgos:** ejecuta Python con los permisos del usuario, y el puerto `127.0.0.1:9876` no pide contraseña.
+- **Herramientas `_for_cli`:** no usarlas; en Windows hay avisos de que se quedan colgadas (`lab/blender_mcp#82`). No se han probado.
+- **Primera vez en otro PC:** la descarga tardó un minuto y medio, y puede agotar la espera de Claude Code. Después arranca en unos 2 segundos.
+- **Prueba:** 26 herramientas; se creó un modelo, se exportó a `game/models/test_model.glb` y Godot lo muestra en `main.tscn`.
 
 ## 4. Antigravity y Claude Code sobre la misma carpeta
 Antigravity lee los servidores MCP de `.agents/mcp_config.json`, las habilidades de carpetas con `SKILL.md` y las reglas de `GEMINI.md`.
@@ -72,6 +99,9 @@ No guardarlas nunca en el repositorio, que es público.
 
 ## 6. Primer hito
 Un proyecto Godot vacío dentro del repositorio con una escena 3D mínima, Blender conectado y un modelo exportado a Godot.
+
+- Hecho (22-12-2026): proyecto en `game/` con `main.tscn`; Godot 4.8 la dibuja con Forward+ en la RTX 4060 Ti.
+- Hecho (22-12-2026): Blender conectado y modelo de prueba (la cabeza de mono que trae Blender) exportado en glTF e importado en Godot.
 
 ## 7. El PC (comprobado el 22-12-2026)
 NVIDIA GeForce RTX 4060 Ti con 8 GB de VRAM (controlador 616.56) y 31 GB de RAM. Lo que sigue es una estimación; no se ha probado en el PC.
@@ -95,5 +125,5 @@ NVIDIA GeForce RTX 4060 Ti con 8 GB de VRAM (controlador 616.56) y 31 GB de RAM.
 4. Cloudflare (cuenta de la Orden): proyecto nuevo con `wrangler deploy`, solo cuando haya algo que mostrar. `wrangler pages project create`
    publica `web/` por sorpresa: no usarlo.
 5. GitHub: lo que corresponda (el repositorio de Silvia ya es privado; este sigue público).
-6. Configurar el PC. Hecho (22-12-2026): programas, repositorio y `scratch/`. Falta: Claude Code (plugins, habilidades, servidores MCP) y
+6. Configurar el PC. Hecho (22-12-2026): programas, repositorio, `scratch/` y `godot-ai` en Claude Code. `blender` también. Falta:
    Antigravity (`.agents/mcp_config.json`, habilidades, `GEMINI.md`).
